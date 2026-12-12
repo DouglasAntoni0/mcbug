@@ -1,207 +1,64 @@
-![Cover](./.github/cover.png)
+# McBugs | Portfólio de QA com Playwright e IA
 
-<div align="center">
+Sou **Douglas Antonio Miranda Dias**, QA Engineer. Este repositório acompanha minha evolução em automação de testes usando um totem de autoatendimento como laboratório. Escolhi esse fluxo porque um pedido pode parecer correto na tela e ainda chegar ao banco com o total, a modalidade ou o status errado. Quero testar a jornada inteira, da primeira escolha no cardápio à confirmação do pedido.
 
-**Sistema de Totem Interativo para Restaurantes**
+**Projeto de estudo em andamento.** Vou acrescentar cenários, automações e evidências conforme avançar no curso.
 
-[![Vite](https://img.shields.io/badge/Vite-5.x-646CFF?style=flat-square&logo=vite)](https://vitejs.dev/)
-[![React](https://img.shields.io/badge/React-18.x-61DAFB?style=flat-square&logo=react)](https://react.dev/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.x-blue?style=flat-square&logo=typescript)](https://www.typescriptlang.org/)
-[![Supabase](https://img.shields.io/badge/Supabase-Latest-3ECF8E?style=flat-square&logo=supabase)](https://supabase.com/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](https://opensource.org/licenses/MIT)
+## O que já validei
 
-[Reportar Bug](https://github.com/testbeyond/mc-bugs/issues) • [Solicitar Feature](https://github.com/testbeyond/mc-bugs/issues)
+- **Ambiente próprio no Supabase.** Projeto vinculado pela CLI, com as duas migrations aplicadas e conferidas no histórico remoto.
+- **Integração com o banco.** URL base corrigida no ambiente local e acesso à tabela `orders` validado pelo cliente JavaScript do Supabase, com resposta HTTP `200`.
+- **Build da aplicação.** Compilação concluída com Vite. A base usa React, TypeScript e PostgreSQL via Supabase.
 
-</div>
+## Como vou conduzir os testes
 
-# 🍔🐞 McBugs
+Meu foco é transformar regras de negócio em verificações que outra pessoa consiga reproduzir. Em uma jornada de compra, quero conseguir explicar qual risco cada teste cobre, qual resultado é esperado e o que uma falha revela sobre o fluxo.
 
-## 📖 Sobre o Projeto
+| Prioridade de teste | O que quero verificar |
+| --- | --- |
+| Carrinho e total | Se alterar quantidades ou remover itens recalcula o total corretamente. |
+| Modalidade do pedido | Se a escolha entre consumir no local e levar acompanha o pedido até a confirmação. |
+| Pagamento | Se Pix, débito e crédito registram o método escolhido e o status esperado. |
+| Persistência | Se os itens, valores e status exibidos ao cliente correspondem ao pedido registrado. |
 
-O **McBugs** é um sistema completo de totem de autoatendimento desenvolvido exclusivamente para o curso **"Testando o Totem do Méqui com IA"**. O projeto simula a experiência real de um totem do McDonald's, oferecendo uma interface moderna e intuitiva para pedidos em restaurantes.
+Vou usar **Playwright e TypeScript** para automatizar cenários de ponta a ponta. A IA vai me ajudar a levantar casos de borda e revisar alternativas de implementação. Cada cenário terá seu resultado revisado com base no comportamento da aplicação.
 
----
+## Como executar o totem
 
-## 🛠️ Stack Tecnológica
-
-### Core
-
-- **[Vite](https://vitejs.dev/)** - Build tool ultrarrápido para desenvolvimento moderno
-- **[React 18](https://react.dev/)** - Biblioteca UI com recursos modernos
-- **[TypeScript](https://www.typescriptlang.org/)** - Type-safety e melhor DX
-
-### Backend & Database
-
-- **[Supabase](https://supabase.com/)** - Backend as a Service com PostgreSQL
-- **[PostgreSQL](https://www.postgresql.org/)** - Banco de dados relacional robusto
-
----
-
-## 📋 Pré-requisitos
-
-Certifique-se de ter instalado:
-
-- **Node.js** ≥ 18.0.0 ([Download](https://nodejs.org/))
-- **Yarn** ≥ 1.22.0 ([Download](https://yarnpkg.com/))
-- **Git** ([Download](https://git-scm.com/))
-- Conta no **[Supabase](https://supabase.com)** (para banco de dados)
-
----
-
-## 🚀 Guia de Instalação
-
-### 1️⃣ Clone o Repositório
+Use Node.js 22 ou superior, Yarn Classic e um projeto de testes no Supabase. A CLI do Supabase já faz parte das dependências de desenvolvimento.
 
 ```bash
-git clone <url-do-seu-repositorio>
-cd mcbugs-order-hub
+git clone https://github.com/DouglasAntoni0/mcbug.git
+cd mcbug
+yarn install --frozen-lockfile
 ```
 
-### 2️⃣ Instale as Dependências
+Crie um arquivo `.env.local` na raiz com a URL base e a chave publicável do seu projeto. Substitua `seu-project-ref` pelo identificador exibido no painel do Supabase.
 
-```bash
-yarn install
-```
-
-### 3️⃣ Configure as Variáveis de Ambiente
-
-Crie um arquivo `.env.local` na raiz do projeto:
-
-```env
+```dotenv
 VITE_SUPABASE_URL=https://seu-project-ref.supabase.co
-VITE_SUPABASE_PUBLISHABLE_DEFAULT_KEY=sua-chave-publica-aqui
+VITE_SUPABASE_PUBLISHABLE_DEFAULT_KEY=sua-chave-publicavel
 VITE_SUPABASE_PROJECT_ID=seu-project-ref
 ```
 
-> 💡 **Dica:** Veja a seção [Configurar o Supabase](#️-configurar-o-supabase) para obter suas credenciais.
-
-### 4️⃣ Inicie o Servidor de Desenvolvimento
+Para preparar o banco, use o mesmo identificador no comando `link`. Confira as [migrations](supabase/migrations) previstas na simulação antes de confirmar o envio.
 
 ```bash
-yarn dev
-```
-
-🎉 **Pronto!** Acesse [http://localhost:8080](http://localhost:8080)
-
----
-
-## ☁️ Configurar o Supabase
-
-### Criar Projeto no Supabase
-
-1. Acesse [https://supabase.com](https://supabase.com) e faça login
-2. Clique em **"New Project"**
-3. Preencha os dados:
-   - **Name**: Nome do seu projeto (ex: `mcbugs-order-hub`)
-   - **Database Password**: Crie uma senha forte e **anote-a**
-   - **Region**: Escolha a região mais próxima
-4. Clique em **"Create new project"** e aguarde a criação
-
-### Obter Credenciais
-
-1. No dashboard do Supabase, vá em **Settings** → **API**
-2. Anote as seguintes informações:
-   - **Project URL** (ex: `https://xxxxx.supabase.co`)
-   - **anon/public key** (chave pública, começa com `eyJ...`)
-   - **Project ID** (encontrado na URL: `https://supabase.com/dashboard/project/seu-project-id`)
-
-### 🗄️ Executar Migrations
-
-Você tem duas opções:
-
-#### Opção A: Usando a CLI do Supabase (Recomendado)
-
-```bash
-# Instale a CLI do Supabase
-yarn add supabase -D
-
-# Faça login
 yarn supabase login
-
-# Link seu projeto (project-ref está na URL do dashboard)
 yarn supabase link --project-ref seu-project-ref
-
-# Execute as migrations
+yarn supabase db push --dry-run
 yarn supabase db push
+yarn supabase migration list
 ```
 
-#### Opção B: Usando o SQL Editor no Dashboard
+Inicie o totem com `yarn dev` e abra [localhost:3000](http://localhost:3000) ou a URL indicada pelo Vite. Para gerar o build, execute `yarn build`.
 
-1. No dashboard do Supabase, vá em **SQL Editor**
-2. Clique em **"New query"**
-3. Execute as migrations na ordem:
-   - `supabase/migrations/20251209002507_9a9f0129-cc6b-4721-bcbc-5f53568415f9.sql`
-   - `supabase/migrations/20251209010000_add_sequential_order_number.sql`
+## Curso e créditos
 
-### ✅ Verificar Instalação
+Este estudo acompanha o curso **Testando o Totem do Méqui com Playwright e IA**, ministrado por **Fernando Papito**, do **Projeto TestBeyond**. [Curso na Udemy](https://www.udemy.com/course/testando-o-totem-do-mequi-com-playwright-e-ia/)
 
-1. No **Table Editor**, verifique se a tabela `orders` foi criada
-2. No **SQL Editor**, execute: `SELECT get_next_order_number();`
+A aplicação-base McBugs é de **Fernando Papito e do Projeto TestBeyond**. Meu trabalho neste repositório é preparar o ambiente, definir a estratégia de testes e documentar a evolução da automação. [Repositório original](https://github.com/TBCodeBase/mcbugs) · [Termos de uso da aplicação-base](COPYRIGHT.md)
 
----
+**Douglas Antonio Miranda Dias · QA Engineer**
 
-## 🔧 Comandos Úteis
-
-```bash
-# Desenvolvimento local
-yarn dev
-
-# Build local
-yarn build
-
-# Preview do build
-yarn preview
-
-# Executar migrations (com Supabase CLI)
-yarn supabase db push
-
-# Ver status do Supabase
-yarn supabase status
-```
-
----
-
-## 📚 Documentação Útil
-
-- [Documentação do Supabase](https://supabase.com/docs)
-- [Documentação do Vite](https://vitejs.dev)
-
----
-
-## 🐛 Encontrou um Bug?
-
-Ajude a melhorar o projeto! [Reporte aqui](https://github.com/testbeyond/mc-bugs/issues/new)
-
----
-
-## 👨‍💻 Autor
-
-<div align="center">
-
-**Fernando Papito**
-
-[![Website](https://img.shields.io/badge/Website-testbeyond.com-blue?style=flat-square&logo=google-chrome)](https://testbeyond.com)
-[![GitHub](https://img.shields.io/badge/GitHub-@testbeyond-181717?style=flat-square&logo=github)](https://github.com/testbeyond)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=flat-square&logo=linkedin)](https://linkedin.com/in/papitoio)
-
-</div>
-
----
-
-## 🎓 Sobre o Curso
-
-Este projeto foi desenvolvido exclusivamente para o curso:
-
-**"Testando o Totem do Méqui com IA"**
-
-Um curso prático sobre testes automatizados em sistemas de autoatendimento utilizando ferramentas modernas e Inteligência Artificial.
-
----
-
-<div align="center">
-
-**Desenvolvido com ❤️ e ☕ por [Fernando Papito](https://testbeyond.com)**
-
-⭐ Se este projeto te ajudou, considere dar uma estrela!
-
-</div>
+[GitHub](https://github.com/DouglasAntoni0) · [LinkedIn](https://www.linkedin.com/in/douglas-antonio-qa/)
