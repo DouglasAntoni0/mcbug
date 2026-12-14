@@ -9,6 +9,7 @@ Sou **Douglas Antonio Miranda Dias**, QA Engineer. Este repositório acompanha m
 - **Ambiente próprio no Supabase.** Projeto vinculado pela CLI, com as duas migrations aplicadas e conferidas no histórico remoto.
 - **Integração com o banco.** URL base corrigida no ambiente local e acesso à tabela `orders` validado pelo cliente JavaScript do Supabase, com resposta HTTP `200`.
 - **Build da aplicação.** Compilação concluída com Vite. A base usa React, TypeScript e PostgreSQL via Supabase.
+- **Casos de teste manuais.** 42 casos funcionais por área e 2 casos de jornada completa, escritos com apoio de IA a partir de prompts que mantenho versionados no repositório.
 
 ## Como vou conduzir os testes
 
@@ -22,6 +23,19 @@ Meu foco é transformar regras de negócio em verificações que outra pessoa co
 | Persistência | Se os itens, valores e status exibidos ao cliente correspondem ao pedido registrado. |
 
 Vou usar **Playwright e TypeScript** para automatizar cenários de ponta a ponta. A IA vai me ajudar a levantar casos de borda e revisar alternativas de implementação. Cada cenário terá seu resultado revisado com base no comportamento da aplicação.
+
+## Documentação de testes
+
+Antes de automatizar, mapeei o comportamento esperado do totem em casos de teste manuais no modelo tradicional: objetivo, pré-condições, passos, resultados esperados e critérios de aceitação.
+
+| Documento | Conteúdo |
+| --- | --- |
+| [Casos de teste funcionais](docs/casos-de-teste.md) | 42 casos em 9 áreas: navegação, menu, detalhes do produto, carrinho, finalização, pagamento, confirmação, persistência no `localStorage` e tratamento de erros. |
+| [Casos de teste de jornada](docs/casos-de-testes-jornada.md) | 2 jornadas de ponta a ponta: "Para comer aqui" com Pix e "Para levar" com cartão de crédito, incluindo a conferência do pedido gravado no banco. |
+| [Prompt de geração v1](docs/prompt-testcase-generator.md) | Prompt usado para levantar o mapeamento funcional completo. |
+| [Prompt de geração v2](docs/prompt-testcase-generator-v2.md) | Versão focada nas duas jornadas completas. |
+
+As jornadas serão os primeiros cenários automatizados com Playwright, porque passam pelas quatro prioridades da tabela acima em um único fluxo.
 
 ## Como executar o totem
 
