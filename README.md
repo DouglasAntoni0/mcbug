@@ -10,6 +10,7 @@ Sou **Douglas Antonio Miranda Dias**, QA Engineer. Este repositório acompanha m
 - **Integração com o banco.** URL base corrigida no ambiente local e acesso à tabela `orders` validado pelo cliente JavaScript do Supabase, com resposta HTTP `200`.
 - **Build da aplicação.** Compilação concluída com Vite. A base usa React, TypeScript e PostgreSQL via Supabase.
 - **Casos de teste manuais.** 42 casos funcionais por área e 2 casos de jornada completa, escritos com apoio de IA a partir de prompts que mantenho versionados no repositório.
+- **Execução manual via Playwright MCP.** As 2 jornadas completas (`CT001` e `CT002`) foram executadas passo a passo em navegador visível, com 49 screenshots de evidência, auditoria de `localStorage`, inspeção das requisições REST (`POST` e `PATCH`) e conferência direta dos pedidos gravados no Supabase.
 
 ## Como vou conduzir os testes
 
@@ -22,20 +23,32 @@ Meu foco é transformar regras de negócio em verificações que outra pessoa co
 | Pagamento | Se Pix, débito e crédito registram o método escolhido e o status esperado. |
 | Persistência | Se os itens, valores e status exibidos ao cliente correspondem ao pedido registrado. |
 
-Vou usar **Playwright e TypeScript** para automatizar cenários de ponta a ponta. A IA vai me ajudar a levantar casos de borda e revisar alternativas de implementação. Cada cenário terá seu resultado revisado com base no comportamento da aplicação.
+Antes de escrever o código de automação, validei as jornadas manualmente com **Playwright MCP** para observar o comportamento real da interface, da rede e do banco. Na próxima etapa, vou usar **Playwright e TypeScript** para automatizar os cenários de ponta a ponta, usando IA para levantar casos de borda e revisar alternativas de implementação.
 
 ## Documentação de testes
 
-Antes de automatizar, mapeei o comportamento esperado do totem em casos de teste manuais no modelo tradicional: objetivo, pré-condições, passos, resultados esperados e critérios de aceitação.
+Antes de automatizar, mapeei o comportamento esperado do totem em casos de teste manuais no modelo tradicional (objetivo, pré-condições, passos, resultados esperados e critérios de aceitação) e executei as duas jornadas principais com evidências passo a passo.
 
 | Documento | Conteúdo |
 | --- | --- |
 | [Casos de teste funcionais](docs/casos-de-teste.md) | 42 casos em 9 áreas: navegação, menu, detalhes do produto, carrinho, finalização, pagamento, confirmação, persistência no `localStorage` e tratamento de erros. |
-| [Casos de teste de jornada](docs/casos-de-testes-jornada.md) | 2 jornadas de ponta a ponta: "Para comer aqui" com Pix e "Para levar" com cartão de crédito, incluindo a conferência do pedido gravado no banco. |
+| [Casos de teste de jornada](docs/casos-de-testes-jornada.md) | 2 jornadas de ponta a ponta: "Para comer aqui" com Pix (`CT001`) e "Para levar" com cartão de crédito (`CT002`), incluindo a conferência do pedido gravado no banco. |
 | [Prompt de geração v1](docs/prompt-testcase-generator.md) | Prompt usado para levantar o mapeamento funcional completo. |
 | [Prompt de geração v2](docs/prompt-testcase-generator-v2.md) | Versão focada nas duas jornadas completas. |
+| [Prompt de execução manual (Playwright MCP)](docs/qa-engineer.promt.md) | Instruções para executar cada passo manualmente em Chrome visível via Playwright MCP, validando estado e capturando screenshots sem gerar código de automação. |
+| [Relatório E2E — CT001](docs/relatorio-ct001.md) | Execução dos 22 passos da jornada "Para comer aqui" com Pix, auditoria de rede/`localStorage`, validação no Supabase e [22 screenshots de evidência](docs/evidencias/ct001). |
+| [Relatório E2E — CT002](docs/relatorio-ct002.md) | Execução dos 27 passos da jornada "Para levar" com troca de categorias, ajuste de quantidade no carrinho, cartão de crédito e [27 screenshots de evidência](docs/evidencias/ct002). |
 
 As jornadas serão os primeiros cenários automatizados com Playwright, porque passam pelas quatro prioridades da tabela acima em um único fluxo.
+
+## Principais achados nas jornadas manuais
+
+Mesmo com os critérios funcionais principais atendidos nos cenários `CT001` e `CT002`, a inspeção combinada de interface, rede, `localStorage` e banco revelou pontos importantes para acompanhar na automação:
+
+- **Método de pagamento provisório no banco (`src/pages/Cart.tsx`).** Ao finalizar o carrinho, o pedido é criado em `public.orders` com `payment_method: "pix"` antes de o cliente escolher como vai pagar em `/payment` — embora o schema aceite `NULL`. Se o cliente abandonar a tela ou o `PATCH` falhar (risco evidente no `CT002`, pago com cartão de crédito), o pedido permanece registrado incorretamente como Pix.
+- **Atalho da sacola oculto na página de produto (`src/pages/ProductDetail.tsx`).** Quando há itens no carrinho, o botão superior da sacola combina as classes `absolute top-4 right-4 relative`. A classe `relative` sobrescreve `absolute` e desloca o botão para fora do container `overflow-hidden`, deixando o atalho invisível.
+- **Regravação residual no `localStorage` (`src/context/CartContext.tsx`).** Ao iniciar um novo pedido (`resetOrder`), `mcbugs-order-type` e `mcbugs-current-order` são removidos, mas o `useEffect` de persistência regrava `mcbugs-cart-items` como `"[]"` logo após o `removeItem`.
+- **Acessibilidade e fluidez de navegação.** Botões de ícone (voltar, `-`, `+` e remover item) não possuem `aria-label`, os cartões da tela inicial duplicam o nome acessível (`alt` da imagem somado ao texto do botão) e o retorno de `/product/:id` para `/menu` volta sempre para a aba padrão `Lanches`.
 
 ## Como executar o totem
 
