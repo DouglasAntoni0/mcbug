@@ -68,13 +68,13 @@
 - Imagens carregadas (`complete: true`, `naturalWidth: 150`): `/images/logo.svg`, `/images/dine_in.svg`, `/images/takeaway.svg`
 - Baseline de `localStorage` após `clear()` + recarregamento: `{"mcbugs-cart-items": "[]"}` (inicializado pelo `useEffect` do `CartProvider`).
 
-![Passo 1 - Página inicial](./evidencias/ct001/passo-01-pagina-inicial.png)
+![Passo 1 - Página inicial](../evidencias/ct001/passo-01-pagina-inicial.png)
 
 ### Passo 2 — Clicar no botão "Para comer aqui"
 - Redirecionado para: `http://localhost:3000/menu`
 - `localStorage`: `{"mcbugs-cart-items": "[]", "mcbugs-order-type": "dine-in"}`
 
-![Passo 2 - Seleção Para comer aqui](./evidencias/ct001/passo-02-selecao-para-comer-aqui.png)
+![Passo 2 - Seleção Para comer aqui](../evidencias/ct001/passo-02-selecao-para-comer-aqui.png)
 
 ### Passo 3 — Verificar a página do menu
 - Informações exibidas: `McBugs`, `O fast food favorito da comunidade de QAs 🐛`, `Aberto!`
@@ -82,12 +82,12 @@
 - Produtos da aba padrão (`Lanches`): `Big Mock` (`R$ 39,90`), `Duplo Deploy` (`R$ 41,50`), `McMerge` (`R$ 39,90`), `McNífico Flaky` (`R$ 36,20`)
 - Todas as 6 imagens carregadas com `complete: true` e `naturalWidth > 0`.
 
-![Passo 3 - Página do menu](./evidencias/ct001/passo-03-pagina-menu.png)
+![Passo 3 - Página do menu](../evidencias/ct001/passo-03-pagina-menu.png)
 
 ### Passo 4 — Clicar no produto Big Mock
 - Redirecionado para: `http://localhost:3000/product/big-mock`
 
-![Passo 4 - Redirecionamento para Big Mock](./evidencias/ct001/passo-04-redirecionamento-big-mock.png)
+![Passo 4 - Redirecionamento para Big Mock](../evidencias/ct001/passo-04-redirecionamento-big-mock.png)
 
 ### Passo 5 — Verificar os detalhes do produto Big Mock
 - Nome: `Big Mock` | Preço: `R$ 39,90` | Quantidade inicial: `1` (botão `-` desabilitado)
@@ -95,26 +95,26 @@
 - Ingredientes (6): `Pão com gergelim`, `Hambúrguer bovino (2x)`, `Alface`, `Queijo cheddar`, `Molho especial`, `Cebola`
 - CTA inicial: `Quero • R$ 39,90` | Imagens carregadas (`naturalWidth: 500` e `150`).
 
-![Passo 5 - Detalhes do Big Mock](./evidencias/ct001/passo-05-detalhes-big-mock.png)
+![Passo 5 - Detalhes do Big Mock](../evidencias/ct001/passo-05-detalhes-big-mock.png)
 
 ### Passo 6 — Aumentar a quantidade para 2
 - Quantidade atualizada de `1` → `2`
 - Botão `-` habilitado
 - CTA recalculado para: `Quero • R$ 79,80`
 
-![Passo 6 - Quantidade 2 para Big Mock](./evidencias/ct001/passo-06-quantidade-2-big-mock.png)
+![Passo 6 - Quantidade 2 para Big Mock](../evidencias/ct001/passo-06-quantidade-2-big-mock.png)
 
 ### Passo 7 — Clicar no botão "Quero • R$ 79,80"
 - Redirecionado para: `http://localhost:3000/menu`
 - `localStorage['mcbugs-cart-items']`: contém `big-mock` (`price: 39.9`, `quantity: 2`)
 - `localStorage['mcbugs-order-type']`: `"dine-in"`
 
-![Passo 7 - Big Mock adicionado ao carrinho](./evidencias/ct001/passo-07-adicionado-big-mock.png)
+![Passo 7 - Big Mock adicionado ao carrinho](../evidencias/ct001/passo-07-adicionado-big-mock.png)
 
 ### Passo 8 — Verificar a barra de carrinho
 - Exibição na barra inferior fixa: `Total dos pedidos`, `R$ 79,80`, `/ 2 itens` e botão `Ver pedido`.
 
-![Passo 8 - Barra de carrinho](./evidencias/ct001/passo-08-barra-carrinho.png)
+![Passo 8 - Barra de carrinho](../evidencias/ct001/passo-08-barra-carrinho.png)
 
 ### Passo 9 — Clicar em outro produto (Coca-Crash)
 - Selecionada a aba `🥤 Bebidas` (listou `Coca-Crash`, `Fanta Warning`, `Água Localhost`).
@@ -122,43 +122,43 @@
 - Exibição: imagem carregada (`500×500`), nome `Coca-Crash`, preço `R$ 5,90`, descrição, ingrediente `Refrigerante de cola 500ml` e botão `Quero • R$ 5,90`.
 - **Observação de bug visual (CSS):** o botão da sacola com badge `2` está posicionado fora da área visível devido às classes conflitantes `absolute top-4 right-4 relative` em `ProductDetail.tsx:58` (`bagRect.top = 400`, `bottom = 448`, `left = -16`, fora do container de `384px` com `overflow-hidden`).
 
-![Passo 9 - Detalhes do Coca-Crash](./evidencias/ct001/passo-09-detalhes-coca-crash.png)
+![Passo 9 - Detalhes do Coca-Crash](../evidencias/ct001/passo-09-detalhes-coca-crash.png)
 
 ### Passo 10 — Clicar no botão "Quero • R$ 5,90"
 - Redirecionado para: `http://localhost:3000/menu` (aba retornou para `Lanches`)
 - Barra inferior atualizada: `R$ 85,70 / 3 itens`
 - `localStorage['mcbugs-cart-items']`: `big-mock` (qty `2`, `39.9`) e `coca-crash` (qty `1`, `5.9`).
 
-![Passo 10 - Coca-Crash adicionado ao carrinho](./evidencias/ct001/passo-10-adicionado-coca-crash.png)
+![Passo 10 - Coca-Crash adicionado ao carrinho](../evidencias/ct001/passo-10-adicionado-coca-crash.png)
 
 ### Passo 11 — Clicar no botão "Ver pedido"
 - Redirecionado para: `http://localhost:3000/cart` (`Meu pedido`).
 
-![Passo 11 - Redirecionamento para o carrinho](./evidencias/ct001/passo-11-redirecionamento-carrinho.png)
+![Passo 11 - Redirecionamento para o carrinho](../evidencias/ct001/passo-11-redirecionamento-carrinho.png)
 
 ### Passo 12 — Verificar os itens no carrinho
 - `Big Mock`: `R$ 79,80`, quantidade `2`, botão `-` habilitado, imagem carregada (`500×500`)
 - `Coca-Crash`: `R$ 5,90`, quantidade `1`, botão `-` desabilitado, imagem carregada (`500×500`)
 
-![Passo 12 - Itens no carrinho](./evidencias/ct001/passo-12-itens-carrinho.png)
+![Passo 12 - Itens no carrinho](../evidencias/ct001/passo-12-itens-carrinho.png)
 
 ### Passo 13 — Verificar o total do pedido
 - `Total do pedido`: `R$ 85,70` (`2 × 39,90 + 1 × 5,90 = 85,70`)
 - Botões `Finalizar pedido` e `Continuar comprando` visíveis.
 
-![Passo 13 - Total do pedido](./evidencias/ct001/passo-13-total-pedido.png)
+![Passo 13 - Total do pedido](../evidencias/ct001/passo-13-total-pedido.png)
 
 ### Passo 14 — Clicar no botão "Finalizar pedido"
 - Drawer `Finalizar Pedido` aberto com subtítulo *"Insira suas informações abaixo para finalizar o seu pedido."*
 - Campo `Seu nome` (`#name`) abriu vazio em runtime (`value: ""`), com placeholder `Digite seu nome`.
 - Botões `Cancelar` e `Finalizar` visíveis.
 
-![Passo 14 - Drawer Finalizar Pedido](./evidencias/ct001/passo-14-drawer-finalizar-pedido.png)
+![Passo 14 - Drawer Finalizar Pedido](../evidencias/ct001/passo-14-drawer-finalizar-pedido.png)
 
 ### Passo 15 — Inserir o nome "João Silva"
 - Valor preenchido e confirmado no input `#name`: `"João Silva"`.
 
-![Passo 15 - Nome João Silva preenchido](./evidencias/ct001/passo-15-nome-joao-silva.png)
+![Passo 15 - Nome João Silva preenchido](../evidencias/ct001/passo-15-nome-joao-silva.png)
 
 ### Passo 16 — Clicar no botão "Finalizar"
 - Estado transitório capturado via `MutationObserver`:
@@ -180,7 +180,7 @@
   }
   ```
 
-![Passo 16 - Finalização e criação do pedido](./evidencias/ct001/passo-16-finalizar-criacao-pedido.png)
+![Passo 16 - Finalização e criação do pedido](../evidencias/ct001/passo-16-finalizar-criacao-pedido.png)
 
 ### Passo 17 — Verificar o redirecionamento
 - Redirecionado para: `http://localhost:3000/payment`
@@ -189,14 +189,14 @@
   - `mcbugs-order-type`: `"dine-in"`
   - `mcbugs-current-order`: objeto do pedido `#4` (`customerName: "João Silva"`, `orderType: "dine-in"`, `paymentMethod: "pix"`, `status: "pending"`, `total: 85.7`)
 
-![Passo 17 - Redirecionamento para pagamento](./evidencias/ct001/passo-17-redirecionamento-pagamento.png)
+![Passo 17 - Redirecionamento para pagamento](../evidencias/ct001/passo-17-redirecionamento-pagamento.png)
 
 ### Passo 18 — Verificar a página de pagamento
 - Pedido `#4` e total `R$ 85,70` exibidos corretamente.
 - Três formas de pagamento disponíveis: `PIX`, `Cartão de Débito`, `Cartão de Crédito`.
 - Botão `Cancelar Pedido` visível.
 
-![Passo 18 - Página de pagamento](./evidencias/ct001/passo-18-pagina-pagamento.png)
+![Passo 18 - Página de pagamento](../evidencias/ct001/passo-18-pagina-pagamento.png)
 
 ### Passo 19 — Clicar na opção "PIX"
 - Requisição de rede observada: `PATCH /rest/v1/orders?id=eq.4` → HTTP **`204`**
@@ -204,7 +204,7 @@
 - `localStorage['mcbugs-current-order'].paymentMethod`: `"pix"`
 - Redirecionado para: `http://localhost:3000/payment/pix/confirm`
 
-![Passo 19 - Seleção da opção PIX](./evidencias/ct001/passo-19-selecao-pix.png)
+![Passo 19 - Seleção da opção PIX](../evidencias/ct001/passo-19-selecao-pix.png)
 
 ### Passo 20 — Verificar a página de confirmação
 - Cabeçalho: `PIX`
@@ -219,7 +219,7 @@
 - Mensagem específica `dine-in`: *"Após o pagamento, aguarde ser chamado pelo número do seu pedido."*
 - Botão `Fazer Novo Pedido` visível.
 
-![Passo 20 - Página de confirmação](./evidencias/ct001/passo-20-pagina-confirmacao.png)
+![Passo 20 - Página de confirmação](../evidencias/ct001/passo-20-pagina-confirmacao.png)
 
 ### Passo 21 — Verificar o pedido no banco de dados
 Consulta executada via cliente Supabase da aplicação (`public.orders`, `id = 4`):
@@ -252,7 +252,7 @@ Consulta executada via cliente Supabase da aplicação (`public.orders`, `id = 4
 ```
 - Todos os campos conferidos: `customer_name`, `order_type`, `payment_method`, `status`, `total`, `items` e atualização automática de `updated_at` via trigger após o `PATCH`.
 
-![Passo 21 - Verificação no banco de dados](./evidencias/ct001/passo-21-verificacao-banco-dados.png)
+![Passo 21 - Verificação no banco de dados](../evidencias/ct001/passo-21-verificacao-banco-dados.png)
 
 ### Passo 22 — Clicar no botão "Fazer Novo Pedido"
 - Redirecionado para: `http://localhost:3000/` (opções `Para comer aqui` e `Para levar` visíveis)
@@ -261,7 +261,7 @@ Consulta executada via cliente Supabase da aplicação (`public.orders`, `id = 4
   - `mcbugs-current-order`: `null` (removido)
   - `mcbugs-cart-items`: `"[]"` (chave mantida vazia)
 
-![Passo 22 - Novo pedido e retorno à página inicial](./evidencias/ct001/passo-22-novo-pedido-pagina-inicial.png)
+![Passo 22 - Novo pedido e retorno à página inicial](../evidencias/ct001/passo-22-novo-pedido-pagina-inicial.png)
 
 ---
 

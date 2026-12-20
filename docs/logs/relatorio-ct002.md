@@ -74,31 +74,31 @@
 - Imagens carregadas (`complete: true`, `naturalWidth: 150`): `/images/logo.svg`, `/images/dine_in.svg`, `/images/takeaway.svg`
 - Baseline de `localStorage` após `clear()` + recarregamento: `{"mcbugs-cart-items": "[]"}`.
 
-![Passo 1 - Página inicial](./evidencias/ct002/passo-01-pagina-inicial.png)
+![Passo 1 - Página inicial](../evidencias/ct002/passo-01-pagina-inicial.png)
 
 ### Passo 2 — Clicar no botão "Para levar"
 - Redirecionado para: `http://localhost:3000/menu`
 - `localStorage`: `{"mcbugs-cart-items": "[]", "mcbugs-order-type": "takeaway"}`
 
-![Passo 2 - Seleção Para levar](./evidencias/ct002/passo-02-selecao-para-levar.png)
+![Passo 2 - Seleção Para levar](../evidencias/ct002/passo-02-selecao-para-levar.png)
 
 ### Passo 3 — Verificar a página do menu
 - Informações exibidas: `McBugs`, `O fast food favorito da comunidade de QAs 🐛`, `Aberto!`
 - Categorias visíveis: `🍔 Lanches`, `🍟 Fritas`, `🥤 Bebidas`, `🍦 Sobremesas`
 - Todas as 6 imagens (hero, logo e 4 lanches) carregadas com `complete: true` e `naturalWidth > 0`.
 
-![Passo 3 - Página do menu](./evidencias/ct002/passo-03-pagina-menu.png)
+![Passo 3 - Página do menu](../evidencias/ct002/passo-03-pagina-menu.png)
 
 ### Passo 4 — Clicar na aba "Fritas"
 - Produtos exibidos exclusivamente: `Batatas Full Stack` (`R$ 10,90`), `Batatas Refatoradas` (`R$ 9,90`), `Batatas Minificadas` (`R$ 5,90`).
 - Todas as 5 imagens carregadas com `complete: true` e `naturalWidth > 0`.
 
-![Passo 4 - Aba Fritas](./evidencias/ct002/passo-04-aba-fritas.png)
+![Passo 4 - Aba Fritas](../evidencias/ct002/passo-04-aba-fritas.png)
 
 ### Passo 5 — Clicar em "Batatas Full Stack"
 - Redirecionado para: `http://localhost:3000/product/batatas-fullstack`
 
-![Passo 5 - Redirecionamento para Batatas Full Stack](./evidencias/ct002/passo-05-redirecionamento-batatas-fullstack.png)
+![Passo 5 - Redirecionamento para Batatas Full Stack](../evidencias/ct002/passo-05-redirecionamento-batatas-fullstack.png)
 
 ### Passo 6 — Verificar os detalhes do produto Batatas Full Stack
 - Nome: `Batatas Full Stack` | Preço: `R$ 10,90`
@@ -106,85 +106,85 @@
 - Ingredientes (2): `Batatas selecionadas`, `Sal`
 - Imagens carregadas: `/images/cardapio/fritas-fullstack.png` (`500×500`) e `/images/logo.svg` (`150×150`).
 
-![Passo 6 - Detalhes de Batatas Full Stack](./evidencias/ct002/passo-06-detalhes-batatas-fullstack.png)
+![Passo 6 - Detalhes de Batatas Full Stack](../evidencias/ct002/passo-06-detalhes-batatas-fullstack.png)
 
 ### Passo 7 — Manter a quantidade em 1
 - Quantidade confirmada em `1` (botão `-` desabilitado)
 - CTA exibiu: `Quero • R$ 10,90`
 
-![Passo 7 - Quantidade 1 para Batatas Full Stack](./evidencias/ct002/passo-07-quantidade-1-batatas-fullstack.png)
+![Passo 7 - Quantidade 1 para Batatas Full Stack](../evidencias/ct002/passo-07-quantidade-1-batatas-fullstack.png)
 
 ### Passo 8 — Clicar no botão "Quero • R$ 10,90"
 - Redirecionado para: `http://localhost:3000/menu` *(aba retornou para `Lanches`)*
 - Barra inferior exibiu: `Total dos pedidos`, `R$ 10,90 / 1 item` e `Ver pedido`.
 - `localStorage['mcbugs-cart-items']`: `batatas-fullstack` (`price: 10.9`, `quantity: 1`).
 
-![Passo 8 - Batatas Full Stack adicionado ao carrinho](./evidencias/ct002/passo-08-adicionado-batatas-fullstack.png)
+![Passo 8 - Batatas Full Stack adicionado ao carrinho](../evidencias/ct002/passo-08-adicionado-batatas-fullstack.png)
 
 ### Passo 9 — Clicar na aba "Bebidas"
 - Produtos exibidos exclusivamente: `Coca-Crash` (`R$ 5,90`), `Fanta Warning` (`R$ 5,90`), `Água Localhost` (`R$ 2,90`).
 - Todas as 5 imagens carregadas com `complete: true` e `naturalWidth > 0`.
 
-![Passo 9 - Aba Bebidas](./evidencias/ct002/passo-09-aba-bebidas.png)
+![Passo 9 - Aba Bebidas](../evidencias/ct002/passo-09-aba-bebidas.png)
 
 ### Passo 10 — Clicar em "Fanta Warning"
 - Redirecionado para: `http://localhost:3000/product/fanta-warning`
 - Exibição: imagem carregada (`500×500`), nome `Fanta Warning`, preço `R$ 5,90`, descrição, ingrediente `Refrigerante de laranja 500ml`.
 - **Reprodução de bug visual (CSS):** botão da sacola com badge `1` novamente cortado/fora da área visível devido às classes conflitantes `absolute top-4 right-4 relative` em `ProductDetail.tsx:58` (`bagRect: top 400, bottom 448, left -16` vs. `imgHeight: 384`).
 
-![Passo 10 - Detalhes de Fanta Warning](./evidencias/ct002/passo-10-detalhes-fanta-warning.png)
+![Passo 10 - Detalhes de Fanta Warning](../evidencias/ct002/passo-10-detalhes-fanta-warning.png)
 
 ### Passo 11 — Aumentar a quantidade para 3
 - Incrementado `1` → `2` (`Quero • R$ 11,80`) → `3` (`Quero • R$ 17,70`).
 - Botão `-` habilitado.
 
-![Passo 11 - Quantidade 3 para Fanta Warning](./evidencias/ct002/passo-11-quantidade-3-fanta-warning.png)
+![Passo 11 - Quantidade 3 para Fanta Warning](../evidencias/ct002/passo-11-quantidade-3-fanta-warning.png)
 
 ### Passo 12 — Clicar no botão "Quero • R$ 17,70"
 - Redirecionado para: `http://localhost:3000/menu` *(aba retornou para `Lanches`)*
 - `localStorage['mcbugs-cart-items']`: `batatas-fullstack` (qty `1`, `10.9`) e `fanta-warning` (qty `3`, `5.9`).
 
-![Passo 12 - Fanta Warning adicionado ao carrinho](./evidencias/ct002/passo-12-adicionado-fanta-warning.png)
+![Passo 12 - Fanta Warning adicionado ao carrinho](../evidencias/ct002/passo-12-adicionado-fanta-warning.png)
 
 ### Passo 13 — Verificar a barra de carrinho
 - Barra inferior exibiu: `Total dos pedidos`, `R$ 28,60`, `/ 4 itens` e botão `Ver pedido`.
 
-![Passo 13 - Barra de carrinho com 4 itens](./evidencias/ct002/passo-13-barra-carrinho-4-itens.png)
+![Passo 13 - Barra de carrinho com 4 itens](../evidencias/ct002/passo-13-barra-carrinho-4-itens.png)
 
 ### Passo 14 — Clicar no botão "Ver pedido"
 - Redirecionado para: `http://localhost:3000/cart` (`Meu pedido`).
 
-![Passo 14 - Redirecionamento para o carrinho](./evidencias/ct002/passo-14-redirecionamento-carrinho.png)
+![Passo 14 - Redirecionamento para o carrinho](../evidencias/ct002/passo-14-redirecionamento-carrinho.png)
 
 ### Passo 15 — Verificar os itens no carrinho
 - `Batatas Full Stack`: `R$ 10,90`, quantidade `1` (botão `-` desabilitado), imagem carregada (`500×500`).
 - `Fanta Warning`: `R$ 17,70`, quantidade `3` (botão `-` habilitado), imagem carregada (`500×500`).
 - `Total do pedido`: `R$ 28,60`.
 
-![Passo 15 - Itens no carrinho](./evidencias/ct002/passo-15-itens-carrinho.png)
+![Passo 15 - Itens no carrinho](../evidencias/ct002/passo-15-itens-carrinho.png)
 
 ### Passo 16 — Aumentar a quantidade de um item no carrinho
 - Clicado `+` em `Batatas Full Stack`: quantidade atualizada `1` → `2`, botão `-` habilitado, subtotal `R$ 21,80`.
 - `Total do pedido` recalculado automaticamente para `R$ 39,50`.
 - `localStorage['mcbugs-cart-items']` atualizado com `batatas-fullstack` (`quantity: 2`).
 
-![Passo 16 - Aumento de quantidade no carrinho](./evidencias/ct002/passo-16-aumento-quantidade-carrinho.png)
+![Passo 16 - Aumento de quantidade no carrinho](../evidencias/ct002/passo-16-aumento-quantidade-carrinho.png)
 
 ### Passo 17 — Verificar o total do pedido
 - `Total do pedido`: `R$ 39,50` (`2 × 10,90 + 3 × 5,90 = 21,80 + 17,70`).
 - Botões `Finalizar pedido` e `Continuar comprando` visíveis.
 
-![Passo 17 - Total do pedido](./evidencias/ct002/passo-17-total-pedido.png)
+![Passo 17 - Total do pedido](../evidencias/ct002/passo-17-total-pedido.png)
 
 ### Passo 18 — Clicar no botão "Finalizar pedido"
 - Drawer `Finalizar Pedido` aberto com campo `Seu nome` vazio (`""`), botões `Cancelar` e `Finalizar`.
 
-![Passo 18 - Drawer Finalizar Pedido](./evidencias/ct002/passo-18-drawer-finalizar-pedido.png)
+![Passo 18 - Drawer Finalizar Pedido](../evidencias/ct002/passo-18-drawer-finalizar-pedido.png)
 
 ### Passo 19 — Inserir o nome "Maria Santos"
 - Valor preenchido e confirmado no campo `#name`: `"Maria Santos"`.
 
-![Passo 19 - Nome Maria Santos preenchido](./evidencias/ct002/passo-19-nome-maria-santos.png)
+![Passo 19 - Nome Maria Santos preenchido](../evidencias/ct002/passo-19-nome-maria-santos.png)
 
 ### Passo 20 — Clicar no botão "Finalizar"
 - Estado transitório capturado via `MutationObserver`:
@@ -206,7 +206,7 @@
   }
   ```
 
-![Passo 20 - Finalização e criação do pedido](./evidencias/ct002/passo-20-finalizar-criacao-pedido.png)
+![Passo 20 - Finalização e criação do pedido](../evidencias/ct002/passo-20-finalizar-criacao-pedido.png)
 
 ### Passo 21 — Verificar o redirecionamento
 - Redirecionado para: `http://localhost:3000/payment`
@@ -215,14 +215,14 @@
   - `mcbugs-order-type`: `"takeaway"`
   - `mcbugs-current-order`: objeto do pedido `#5` (`customerName: "Maria Santos"`, `orderType: "takeaway"`, `paymentMethod: "pix"` [provisório], `status: "pending"`, `total: 39.5`).
 
-![Passo 21 - Redirecionamento para pagamento](./evidencias/ct002/passo-21-redirecionamento-pagamento.png)
+![Passo 21 - Redirecionamento para pagamento](../evidencias/ct002/passo-21-redirecionamento-pagamento.png)
 
 ### Passo 22 — Verificar a página de pagamento
 - Pedido `#5` e total `R$ 39,50` exibidos corretamente.
 - Três formas de pagamento disponíveis: `PIX`, `Cartão de Débito`, `Cartão de Crédito`.
 - Botão `Cancelar Pedido` visível.
 
-![Passo 22 - Página de pagamento](./evidencias/ct002/passo-22-pagina-pagamento.png)
+![Passo 22 - Página de pagamento](../evidencias/ct002/passo-22-pagina-pagamento.png)
 
 ### Passo 23 — Clicar na opção "Cartão de Crédito"
 - Requisição de rede observada: `PATCH /rest/v1/orders?id=eq.5` → HTTP **`204`**
@@ -230,7 +230,7 @@
 - `localStorage['mcbugs-current-order'].paymentMethod`: `"credit"`
 - Redirecionado para: `http://localhost:3000/payment/credit/confirm`
 
-![Passo 23 - Seleção de Cartão de Crédito](./evidencias/ct002/passo-23-selecao-cartao-credito.png)
+![Passo 23 - Seleção de Cartão de Crédito](../evidencias/ct002/passo-23-selecao-cartao-credito.png)
 
 ### Passo 24 — Verificar a página de confirmação
 - Cabeçalho: `Cartão de Crédito`
@@ -244,13 +244,13 @@
 - Itens: `2x Batatas Full Stack` (`R$ 21,80`) e `3x Fanta Warning` (`R$ 17,70`)
 - Botão `Fazer Novo Pedido` visível.
 
-![Passo 24 - Página de confirmação](./evidencias/ct002/passo-24-pagina-confirmacao.png)
+![Passo 24 - Página de confirmação](../evidencias/ct002/passo-24-pagina-confirmacao.png)
 
 ### Passo 25 — Verificar que não há mensagem de aguardar
 - Verificação textual no DOM: `hasWaitingMessage: false` (não contém *"aguarde ser chamado"*).
 - Comportamento correto para pedidos `"takeaway"`.
 
-![Passo 25 - Ausência de mensagem de aguardar](./evidencias/ct002/passo-25-ausencia-mensagem-aguardar.png)
+![Passo 25 - Ausência de mensagem de aguardar](../evidencias/ct002/passo-25-ausencia-mensagem-aguardar.png)
 
 ### Passo 26 — Verificar o pedido no banco de dados
 Consulta executada via cliente Supabase da aplicação (`public.orders`, `id = 5`):
@@ -283,7 +283,7 @@ Consulta executada via cliente Supabase da aplicação (`public.orders`, `id = 5
 ```
 - Todos os campos conferidos: `customer_name`, `order_type`, `payment_method`, `status`, `total`, `items` e atualização automática de `updated_at` via trigger após o `PATCH`.
 
-![Passo 26 - Verificação no banco de dados](./evidencias/ct002/passo-26-verificacao-banco-dados.png)
+![Passo 26 - Verificação no banco de dados](../evidencias/ct002/passo-26-verificacao-banco-dados.png)
 
 ### Passo 27 — Clicar no botão "Fazer Novo Pedido"
 - Redirecionado para: `http://localhost:3000/` (opções `Para comer aqui` e `Para levar` visíveis).
@@ -292,7 +292,7 @@ Consulta executada via cliente Supabase da aplicação (`public.orders`, `id = 5
   - `mcbugs-current-order`: `null` (removido)
   - `mcbugs-cart-items`: `"[]"` (chave mantida vazia)
 
-![Passo 27 - Novo pedido e retorno à página inicial](./evidencias/ct002/passo-27-novo-pedido-pagina-inicial.png)
+![Passo 27 - Novo pedido e retorno à página inicial](../evidencias/ct002/passo-27-novo-pedido-pagina-inicial.png)
 
 ---
 
