@@ -3,7 +3,7 @@ import { existsSync } from 'node:fs';
 
 /**
  * Carrega as variáveis do Supabase (VITE_SUPABASE_URL / VITE_SUPABASE_PUBLISHABLE_DEFAULT_KEY)
- * usadas pelos testes para validar os dados persistidos no banco.
+ * e a conexão direta ao PostgreSQL (DATABASE_URL) usadas pelos testes via Kysely.
  */
 if (existsSync('.env.local')) {
   process.loadEnvFile('.env.local');
@@ -82,10 +82,10 @@ export default defineConfig({
     // },
   ],
 
-  /* Run your local dev server before starting the tests */
-  // webServer: {
-  //   command: 'npm run start',
-  //   url: 'http://localhost:3000',
-  //   reuseExistingServer: !process.env.CI,
-  // },
+  /* Sobe o Vite (porta 3000, ver vite.config.ts) com o gerenciador do projeto (Yarn, ver yarn.lock). */
+  webServer: {
+    command: 'yarn dev',
+    url: 'http://localhost:3000',
+    reuseExistingServer: !process.env.CI,
+  },
 });

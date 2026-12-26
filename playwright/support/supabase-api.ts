@@ -1,4 +1,4 @@
-import type { APIRequestContext, APIResponse } from '@playwright/test';
+import type { Response } from '@playwright/test';
 
 /** Item do pedido conforme persistido na coluna `items` (JSON) da tabela `orders`. */
 export interface OrderItemRecord {
@@ -21,33 +21,26 @@ export interface OrderRecord {
   updated_at: string;
 }
 
-function getSupabaseConfig(): { url: string; key: string } {
+function getSupabaseUrl(): string {
   const url = process.env.VITE_SUPABASE_URL;
-  const key = process.env.VITE_SUPABASE_PUBLISHABLE_DEFAULT_KEY;
 
-  if (!url || !key) {
-    throw new Error(
-      'VITE_SUPABASE_URL e VITE_SUPABASE_PUBLISHABLE_DEFAULT_KEY devem estar definidas (.env.local).',
-    );
+  if (!url) {
+    throw new Error('VITE_SUPABASE_URL deve estar definida (.env.local).');
   }
 
-  return { url, key };
+  return url;
 }
 
 /** Indica se a URL pertence à API REST da tabela `orders` do Supabase. */
 export function isOrdersEndpoint(url: string): boolean {
-  return url.startsWith(`${getSupabaseConfig().url}/rest/v1/orders`);
+  return url.startsWith(`${getSupabaseUrl()}/rest/v1/orders`);
 }
 
-/** Busca um pedido pelo id diretamente na API REST do Supabase. */
-export async function fetchOrderById(
-  request: APIRequestContext,
-  orderId: number,
-): Promise<APIResponse> {
-  const { url, key } = getSupabaseConfig();
-
-  return request.get(`${url}/rest/v1/orders`, {
-    params: { id: `eq.${orderId}`, select: '*' },
-    headers: { apikey: key, Authorization: `Bearer ${key}` },
-  });
+/**
+ * Extrai o id do pedido da resposta do POST em `orders`.
+ * O supabase-js usa `.select().single()`, mas o PostgREST pode devolver objeto ou array.
+ */
+export async function createdOrderId(response: Response): Promise<number> {
+  const body: OrderRecord | OrderRecord[] = await response.json();
+  return (Array.isArray(body) ? body[0] : body).id;
 }

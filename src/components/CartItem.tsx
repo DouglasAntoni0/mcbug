@@ -12,7 +12,10 @@ interface CartItemProps {
 
 export function CartItemCard({ item, onUpdateQuantity, onRemove }: CartItemProps) {
   return (
-    <div className="flex gap-4 p-4 bg-card rounded-2xl shadow-soft">
+    <article
+      aria-labelledby={`cart-item-${item.product.id}`}
+      className="flex gap-4 p-4 bg-card rounded-2xl shadow-soft"
+    >
       <div className="w-24 h-24 rounded-xl overflow-hidden bg-secondary flex-shrink-0">
         <img
           src={item.product.image}
@@ -25,7 +28,10 @@ export function CartItemCard({ item, onUpdateQuantity, onRemove }: CartItemProps
       </div>
       <div className="flex-1 min-w-0">
         <div className="flex items-start justify-between gap-2 mb-2">
-          <h3 className="font-display font-bold text-lg text-foreground line-clamp-1">
+          <h3
+            id={`cart-item-${item.product.id}`}
+            className="font-display font-bold text-lg text-foreground line-clamp-1"
+          >
             {item.product.name}
           </h3>
           <Button
@@ -47,6 +53,6 @@ export function CartItemCard({ item, onUpdateQuantity, onRemove }: CartItemProps
           size="sm"
         />
       </div>
-    </div>
+    </article>
   );
 }

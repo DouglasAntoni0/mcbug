@@ -7,25 +7,38 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-# Dependencies and build
-node_modules
-dist
-dist-ssr
+# Dependencies, caches and build
+node_modules/
+dist/
+dist-ssr/
+coverage/
+*.tsbuildinfo
+vite.config.ts.timestamp-*
+vite.config.js.timestamp-*
 package-lock.json
+pnpm-lock.yaml
+.yarn/
+.pnp.*
 
-# Environment and temporary files
+# Environment, secrets and Supabase CLI
 .env
 .env.*
 !.env.example
 *.local
 .temp
+/supabase/.temp/
+/supabase/.branches/
 
-# Editor directories and OS files
+# Editor, OS and local AI directories
 .vscode/*
 !.vscode/extensions.json
-.idea
+.idea/
+.cursor/
+.claude/
+.gemini/
 .DS_Store
 Thumbs.db
+Desktop.ini
 *.suo
 *.ntvs*
 *.njsproj
