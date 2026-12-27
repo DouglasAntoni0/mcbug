@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 288" width="1120" height="288" role="img" aria-labelledby="title desc">
+  <title id="title">McBugs • Automação de testes com IA e Playwright</title>
+  <desc id="desc">Projeto de Douglas Antonio Miranda Dias. A jornada CT002 confere o mesmo pedido de R$ 39,50 na tela, na API e no banco de dados.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2=".25">
+      <stop stop-color="#14132a"/>
+      <stop offset=".6" stop-color="#201b43"/>
+      <stop offset="1" stop-color="#39246a"/>
+    </linearGradient>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="#c7b2ff" opacity=".32"/>
+    </pattern>
+    <clipPath id="frame"><rect width="1120" height="288" rx="20"/></clipPath>
+    <path id="tick" d="m0 5 4.5 4.5L14 0" fill="none" stroke="#62f2bd" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </defs>
+  <g clip-path="url(#frame)" font-family="Arial, Helvetica, sans-serif">
+    <rect width="1120" height="288" fill="url(#bg)"/>
+    <path fill="url(#dots)" d="M578 0h542v288H578z"/>
+    <g fill="none" stroke="#b59cff" opacity=".24">
+      <circle cx="886" cy="148" r="220"/>
+      <circle cx="886" cy="148" r="190"/>
+      <circle cx="886" cy="148" r="160"/>
+    </g>
+    <g transform="translate(51 0)">
+      <path d="M0 51h26" stroke="#ffbb47" stroke-width="4" stroke-linecap="round"/>
+      <text x="40" y="57" fill="#ded9ff" font-weight="bold" font-size="16" letter-spacing="2.4">DOUGLAS ANTONIO MIRANDA DIAS</text>
+      <text x="-5" y="159" font-size="106" font-weight="900" letter-spacing="-5" fill="#fffaf1">Mc<tspan fill="#ffbf4c">Bugs</tspan></text>
+      <text x="0" y="211" fill="#fffaf1" font-weight="bold" font-size="33" letter-spacing="-.8">Automação de testes com IA</text>
+      <text x="0" y="249" fill="#c8bfee" font-size="21">Playwright MCP  ·  TypeScript  ·  Supabase</text>
+    </g>
+    <!-- Comprovante da jornada para levar -->
+    <g transform="translate(824 20) scale(.95) rotate(8 112 130)">
+      <path d="M0 12 10 4l10 8 10-8 10 8 10-8 10 8 10-8 10 8 10-8 10 8 10-8 10 8 10-8 10 8 10-8 10 8 10-8 10 8 10-8 10 8 10-8 10 8 10-8 10 8V258l-10-8-10 8-10-8-10 8-10-8-10 8-10-8-10 8-10-8-10 8-10-8-10 8-10-8-10 8-10-8-10 8-10-8-10 8-10-8-10 8-10-8-10 8Z" fill="#fff5de"/>
+      <g fill="#211836" text-anchor="middle" font-family="Consolas, 'Courier New', monospace" font-weight="bold">
+        <text x="110" y="46" font-size="19" letter-spacing="2">PEDIDO #005</text>
+        <path d="M16 60H204M16 167H204" stroke="#a68f7c" stroke-dasharray="5 5" stroke-width="2"/>
+        <text x="110" y="203" font-size="30">R$ 39,50</text>
+        <path d="M46 215h4v18h-4zm8 0h2v18h-2zm5 0h6v18h-6zm10 0h2v18h-2zm5 0h4v18h-4zm8 0h2v18h-2zm6 0h6v18h-6zm9 0h3v18h-3zm6 0h2v18h-2zm5 0h7v18h-7zm10 0h3v18h-3zm6 0h5v18h-5zm9 0h2v18h-2zm5 0h3v18h-3zm6 0h6v18h-6zm10 0h2v18h-2zm6 0h5v18h-5zm8 0h4v18h-4z"/>
+      </g>
+      <g transform="translate(53 69)" stroke="#282039" stroke-width="3.8" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M83 24 91 4l16 2" fill="none" stroke-width="5"/>
+        <path d="M61 30h52l-7 54H68z" fill="#f98a43"/>
+        <path d="M64 50h46l-2 16H66z" stroke="none" fill="#ffdb69"/>
+        <path d="M61 30h52l-7 54H68z" fill="none"/>
+        <rect x="58" y="21" width="58" height="12" rx="5" fill="#fffdf2"/>
+        <path d="M6 44 0 17l11-3 7 26-2-31 12-1 2 33 6-39 12 2-6 39 9-28 11 4-9 26Z" fill="#ffbd3d"/>
+        <path d="M0 36Q30 51 62 36L54 85H8Z" fill="#f05a4b"/>
+        <path d="m21 62 7 7 13-15" fill="none" stroke="#fff4dc" stroke-width="6"/>
+      </g>
+    </g>
+    <g transform="translate(619 76) rotate(-5 104 76)">
+      <rect x="0" y="8" width="202" height="158" rx="15" fill="#100b26" opacity=".38"/>
+      <rect width="202" height="158" rx="15" fill="#191730" stroke="#9473f4" stroke-width="2.5"/>
+      <g font-family="Consolas, 'Courier New', monospace" font-size="20" font-weight="bold">
+        <text x="21" y="33" fill="#bfaeff">CT002</text>
+        <circle cx="161" cy="26" r="4" fill="#bfaeff"/>
+        <circle cx="177" cy="26" r="4" fill="#bfaeff"/>
+        <path d="M0 49H202" stroke="#554980" stroke-width="2"/>
+        <use href="#tick" x="24" y="68"/><use href="#tick" x="24" y="99"/><use href="#tick" x="24" y="130"/>
+        <g fill="#fffaf1">
+          <text x="54" y="79">Interface</text>
+          <text x="54" y="110">API REST</text>
+          <text x="54" y="141">PostgreSQL</text>
+        </g>
+      </g>
+    </g>
+    <path d="M710 29v26m-13-13h26m341 152v30m-15-15h30" fill="none" stroke="#ffbf4c" stroke-width="4" stroke-linecap="round"/>
+  </g>
+</svg>
