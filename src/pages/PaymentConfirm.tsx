@@ -1,4 +1,4 @@
-import { useNavigate, useParams } from 'react-router-dom';
+import { Navigate, useNavigate, useParams } from 'react-router-dom';
 import { QrCode, CreditCard, ArrowLeft, MapPin } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Logo } from '@/components/Logo';
@@ -36,9 +36,8 @@ const PaymentConfirm = () => {
   const { method } = useParams<{ method: PaymentMethod }>();
   const { currentOrder, resetOrder } = useCart();
 
-  if (!currentOrder || !method) {
-    navigate('/payment');
-    return null;
+  if (!method || currentOrder?.paymentMethod !== method) {
+    return <Navigate to="/payment" replace />;
   }
 
   const paymentInfo = getPaymentMethodInfo(method);
@@ -56,6 +55,7 @@ const PaymentConfirm = () => {
         <Button
           variant="icon"
           size="icon"
+          aria-label="Voltar ao pagamento"
           onClick={() => navigate('/payment')}
         >
           <ArrowLeft className="h-5 w-5" />

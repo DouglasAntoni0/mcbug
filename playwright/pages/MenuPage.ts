@@ -4,11 +4,13 @@ import { readOrderType } from '../support/app-storage';
 
 export class MenuPage {
   readonly page: Page;
+  readonly productHeadings: Locator;
   readonly ordersTotal: Locator;
   readonly viewOrderButton: Locator;
 
   constructor(page: Page) {
     this.page = page;
+    this.productHeadings = page.getByRole('heading', { level: 3 });
     this.ordersTotal = page.getByText(copy.ordersTotal);
     this.viewOrderButton = page.getByRole('button', { name: copy.viewOrder });
   }

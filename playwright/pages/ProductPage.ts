@@ -6,6 +6,7 @@ import { QuantityControl } from './components/QuantityControl';
 export class ProductPage {
   readonly page: Page;
   readonly quantity: Locator;
+  readonly bagButton: Locator;
   readonly decreaseButton: Locator;
   readonly aboutHeading: Locator;
   readonly ingredientsHeading: Locator;
@@ -16,6 +17,7 @@ export class ProductPage {
     this.page = page;
     this.quantityControl = new QuantityControl(page);
     this.quantity = this.quantityControl.value;
+    this.bagButton = page.getByRole('button', { name: 'Abrir sacola' });
     this.decreaseButton = this.quantityControl.decreaseButton;
     this.aboutHeading = page.getByRole('heading', { name: copy.about });
     this.ingredientsHeading = page.getByRole('heading', { name: copy.ingredients });
@@ -46,8 +48,8 @@ export class ProductPage {
     return this.page.getByRole('button', { name: wantButtonName(priceLabel) });
   }
 
-  async increaseQuantity(): Promise<void> {
-    await this.quantityControl.increase();
+  async increaseQuantity(times = 1): Promise<void> {
+    await this.quantityControl.increase(times);
   }
 
   async addToCart(priceLabel: string): Promise<void> {

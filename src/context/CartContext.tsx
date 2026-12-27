@@ -18,7 +18,7 @@ interface CartContextType {
   setOrderType: (type: OrderType) => void;
   getTotal: () => number;
   getItemCount: () => number;
-  createOrder: (customerName: string, paymentMethod: PaymentMethod) => Promise<Order>;
+  createOrder: (customerName: string) => Promise<Order>;
   updatePaymentMethod: (paymentMethod: PaymentMethod) => Promise<void>;
   completePayment: () => Promise<void>;
   cancelOrder: () => Promise<void>;
@@ -77,7 +77,11 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   // Persist items to localStorage
   useEffect(() => {
     try {
-      localStorage.setItem(CART_ITEMS_KEY, JSON.stringify(items));
+      if (items.length) {
+        localStorage.setItem(CART_ITEMS_KEY, JSON.stringify(items));
+      } else {
+        localStorage.removeItem(CART_ITEMS_KEY);
+      }
     } catch (error) {
       console.error('Error saving cart items:', error);
     }
@@ -156,7 +160,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     return items.reduce((sum, item) => sum + item.quantity, 0);
   }, [items]);
 
-  const createOrder = useCallback(async (customerName: string, paymentMethod: PaymentMethod): Promise<Order> => {
+  const createOrder = useCallback(async (customerName: string): Promise<Order> => {
     setIsLoading(true);
     
     const total = getTotal();
@@ -176,7 +180,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         .insert({
           customer_name: customerName,
           order_type: orderTypeValue,
-          payment_method: paymentMethod,
+          payment_method: null,
           total: total,
           items: itemsJson,
           status: 'pending',
@@ -195,7 +199,6 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         total: total,
         customerName,
         orderType: orderTypeValue,
-        paymentMethod,
         status: 'pending',
         createdAt: new Date(data.created_at),
       };
@@ -204,30 +207,26 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       // Clear cart items after order is created
       setItems([]);
       localStorage.removeItem(CART_ITEMS_KEY);
-      setIsLoading(false);
       return order;
-    } catch (error) {
+    } finally {
       setIsLoading(false);
-      throw error;
     }
   }, [items, orderType, getTotal]);
 
   const updatePaymentMethod = useCallback(async (paymentMethod: PaymentMethod) => {
-    if (currentOrder?.id) {
-      setIsLoading(true);
-      
+    if (!currentOrder) throw new Error('Pedido não encontrado.');
+    setIsLoading(true);
+    try {
       const { error } = await supabase
         .from('orders')
         .update({ payment_method: paymentMethod })
-        .eq('id', currentOrder.id);
+        .eq('id', currentOrder.id)
+        .select('id')
+        .single();
 
-      if (error) {
-        console.error('Error updating payment method:', error);
-        throw error;
-      } else {
-        setCurrentOrder({ ...currentOrder, paymentMethod });
-      }
-      
+      if (error) throw error;
+      setCurrentOrder({ ...currentOrder, paymentMethod });
+    } finally {
       setIsLoading(false);
     }
   }, [currentOrder]);
@@ -251,32 +250,6 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     }
   }, [currentOrder]);
 
-  const cancelOrder = useCallback(async () => {
-    if (currentOrder?.id) {
-      setIsLoading(true);
-      
-      const { error } = await supabase
-        .from('orders')
-        .update({ status: 'cancelled' })
-        .eq('id', currentOrder.id);
-
-      if (error) {
-        console.error('Error cancelling order:', error);
-      }
-      
-      setIsLoading(false);
-    }
-    
-    // Reset order state regardless of database update result
-    setItems([]);
-    setOrderType(null);
-    setCurrentOrder(null);
-    // Clear all localStorage keys
-    localStorage.removeItem(CART_ITEMS_KEY);
-    localStorage.removeItem(ORDER_TYPE_KEY);
-    localStorage.removeItem(CURRENT_ORDER_KEY);
-  }, [currentOrder]);
-
   const resetOrder = useCallback(() => {
     setItems([]);
     setOrderType(null);
@@ -286,6 +259,24 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     localStorage.removeItem(ORDER_TYPE_KEY);
     localStorage.removeItem(CURRENT_ORDER_KEY);
   }, []);
+
+  const cancelOrder = useCallback(async () => {
+    if (!currentOrder) return;
+    setIsLoading(true);
+    try {
+      const { error } = await supabase
+        .from('orders')
+        .update({ status: 'cancelled' })
+        .eq('id', currentOrder.id)
+        .select('id')
+        .single();
+
+      if (error) throw error;
+      resetOrder();
+    } finally {
+      setIsLoading(false);
+    }
+  }, [currentOrder, resetOrder]);
 
   return (
     <CartContext.Provider

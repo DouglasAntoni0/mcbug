@@ -31,6 +31,7 @@ const Menu = () => {
           variant="icon"
           size="icon"
           className="absolute top-4 left-4"
+          aria-label="Voltar ao início"
           onClick={() => navigate('/')}
         >
           <ArrowLeft className="h-5 w-5" />

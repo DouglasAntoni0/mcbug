@@ -28,6 +28,7 @@ pnpm-lock.yaml
 .temp
 /supabase/.temp/
 /supabase/.branches/
+/supabase/prod-ca-2021.crt
 
 # Editor, OS and local AI directories
 .vscode/*

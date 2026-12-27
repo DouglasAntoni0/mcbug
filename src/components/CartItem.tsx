@@ -38,6 +38,7 @@ export function CartItemCard({ item, onUpdateQuantity, onRemove }: CartItemProps
             variant="ghost"
             size="icon-sm"
             onClick={onRemove}
+            aria-label={`Remover ${item.product.name}`}
             className="text-muted-foreground hover:text-destructive flex-shrink-0"
           >
             <Trash2 className="h-4 w-4" />

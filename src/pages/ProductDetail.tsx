@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useLayoutEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft, ShoppingBag, ChefHat } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -16,6 +16,10 @@ const ProductDetail = () => {
 
   const product = products.find((p) => p.id === id);
   const itemCount = getItemCount();
+
+  useLayoutEffect(() => {
+    window.scrollTo(0, 0);
+  }, [id]);
 
   if (!product) {
     return (
@@ -46,6 +50,7 @@ const ProductDetail = () => {
           variant="icon"
           size="icon"
           className="absolute top-4 left-4"
+          aria-label="Voltar ao cardápio"
           onClick={() => navigate('/menu')}
         >
           <ArrowLeft className="h-5 w-5" />
@@ -55,7 +60,8 @@ const ProductDetail = () => {
           <Button
             variant="icon"
             size="icon"
-            className="absolute top-4 right-4 relative"
+            className="absolute top-4 right-4"
+            aria-label="Abrir sacola"
             onClick={() => navigate('/cart')}
           >
             <ShoppingBag className="h-5 w-5" />

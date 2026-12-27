@@ -1,8 +1,10 @@
+import { existsSync, readFileSync } from 'node:fs';
 import {
   type ColumnType,
   type Generated,
   Kysely,
   PostgresDialect,
+  sql,
   type Selectable,
 } from 'kysely';
 import pg, { type PoolConfig } from 'pg';
@@ -41,7 +43,7 @@ export type PersistedOrderRow = Omit<RawOrderRow, 'total'> & { total: number };
 
 const DEFAULT_PG_PORT = 5432;
 const DEFAULT_PG_DATABASE = 'postgres';
-const LOCAL_HOSTS = new Set(['localhost', '127.0.0.1', '::1']);
+const LOCAL_HOSTS = new Set(['localhost', '127.0.0.1', '::1', '[::1]']);
 
 function extractHostname(target: string): string {
   try {
@@ -52,14 +54,15 @@ function extractHostname(target: string): string {
 }
 
 function resolveSsl(target: string): PoolConfig['ssl'] {
-  if (process.env.DB_SSL === 'false') {
-    return false;
-  }
   const hostname = extractHostname(target);
   if (LOCAL_HOSTS.has(hostname)) {
     return false;
   }
-  return { rejectUnauthorized: false };
+  const caPath = 'supabase/prod-ca-2021.crt';
+  if ((hostname.endsWith('.supabase.com') || hostname.endsWith('.supabase.co')) && existsSync(caPath)) {
+    return { ca: readFileSync(caPath, 'utf8'), rejectUnauthorized: true };
+  }
+  return true;
 }
 
 function getPoolConfig(): PoolConfig {
@@ -69,6 +72,7 @@ function getPoolConfig(): PoolConfig {
       connectionString: databaseUrl,
       ssl: resolveSsl(databaseUrl),
       max: 5,
+      allowExitOnIdle: true,
     };
   }
 
@@ -84,6 +88,7 @@ function getPoolConfig(): PoolConfig {
       password,
       ssl: resolveSsl(host),
       max: 5,
+      allowExitOnIdle: true,
     };
   }
 
@@ -97,20 +102,15 @@ function getPoolConfig(): PoolConfig {
   );
 }
 
-/** Cria uma instância tipada do Kysely conectada ao PostgreSQL via `pg.Pool`. */
-export function createDb(): Kysely<Database> {
-  return new Kysely<Database>({
-    dialect: new PostgresDialect({
-      pool: new Pool(getPoolConfig()),
-    }),
-  });
-}
+/** Instância tipada do Kysely conectada ao PostgreSQL sob demanda via `pg.Pool`. */
+export const db = new Kysely<Database>({
+  dialect: new PostgresDialect({
+    pool: async () => new Pool(getPoolConfig()),
+  }),
+});
 
 /** Busca um pedido pelo `id` diretamente na tabela `public.orders` via Kysely. */
-export async function findOrderById(
-  db: Kysely<Database>,
-  orderId: number,
-): Promise<PersistedOrderRow | undefined> {
+export async function findOrderById(orderId: number): Promise<PersistedOrderRow | undefined> {
   const row = await db
     .selectFrom('orders')
     .selectAll()
@@ -125,4 +125,18 @@ export async function findOrderById(
     ...row,
     total: Number(row.total),
   };
+}
+
+/** Janela de 15 segundos após a finalização do pedido antes de excluí-lo do banco nos testes. */
+export const ORDER_CLEANUP_DELAY_MS = 15_000;
+
+/** Confere também o instante de criação para evitar excluir outro pedido com o mesmo ID. */
+export async function deleteOrderById(orderId: number, createdAt: string): Promise<number> {
+  const result = await db
+    .deleteFrom('orders')
+    .where('id', '=', orderId)
+    .where('created_at', '=', sql<Date>`${createdAt}::timestamptz`)
+    .executeTakeFirst();
+
+  return Number(result.numDeletedRows ?? 0);
 }

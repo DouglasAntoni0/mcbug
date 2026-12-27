@@ -1,4 +1,5 @@
-import { useNavigate } from 'react-router-dom';
+import { useState } from 'react';
+import { Navigate, useNavigate } from 'react-router-dom';
 import { QrCode, CreditCard, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Logo } from '@/components/Logo';
@@ -36,25 +37,33 @@ const paymentOptions = [
 
 const Payment = () => {
   const navigate = useNavigate();
-  const { currentOrder, cancelOrder, updatePaymentMethod } = useCart();
+  const { currentOrder, cancelOrder, updatePaymentMethod, isLoading } = useCart();
+  const [errorMessage, setErrorMessage] = useState('');
 
   if (!currentOrder) {
-    navigate('/');
-    return null;
+    return <Navigate to="/" replace />;
   }
 
   const handlePaymentSelect = async (method: PaymentMethod) => {
+    setErrorMessage('');
     try {
       await updatePaymentMethod(method);
       navigate(`/payment/${method}/confirm`);
     } catch (error) {
       console.error('Error updating payment method:', error);
+      setErrorMessage('Não foi possível salvar a forma de pagamento. Tente novamente.');
     }
   };
 
   const handleCancelOrder = async () => {
-    await cancelOrder();
-    navigate('/');
+    setErrorMessage('');
+    try {
+      await cancelOrder();
+      navigate('/');
+    } catch (error) {
+      console.error('Error cancelling order:', error);
+      setErrorMessage('Não foi possível cancelar o pedido. Tente novamente.');
+    }
   };
 
   return (
@@ -87,10 +96,12 @@ const Payment = () => {
           Selecione como deseja pagar seu pedido
         </p>
 
+        {errorMessage && <p role="alert" className="mb-4 text-destructive">{errorMessage}</p>}
         <div className="space-y-4">
           {paymentOptions.map((option) => (
             <button
               key={option.id}
+              disabled={isLoading}
               onClick={() => handlePaymentSelect(option.id)}
               className={cn(
                 'w-full p-6 rounded-2xl transition-all',
@@ -121,6 +132,7 @@ const Payment = () => {
         size="lg"
         className="w-full text-destructive border-destructive/30 hover:bg-destructive/10"
         onClick={handleCancelOrder}
+        disabled={isLoading}
       >
         <X className="w-5 h-5 mr-2" />
         Cancelar Pedido

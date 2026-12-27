@@ -1,99 +1,86 @@
-# McBugs | Portfólio de QA com Playwright e IA
+# McBugs · Automação de testes com Playwright e TypeScript
 
-Sou **Douglas Antonio Miranda Dias**, QA Engineer. Este repositório acompanha minha evolução em automação de testes usando um totem de autoatendimento como laboratório. Escolhi esse fluxo porque um pedido pode parecer correto na tela e ainda chegar ao banco com o total, a modalidade ou o status errado. Quero testar a jornada inteira, da primeira escolha no cardápio à confirmação do pedido.
+[![CI](https://github.com/DouglasAntoni0/mcbug/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/DouglasAntoni0/mcbug/actions/workflows/ci.yml)
+[![LinkedIn de Douglas Antonio Miranda Dias](https://img.shields.io/badge/LinkedIn-Douglas_Antonio-0A66C2?logo=linkedin)](https://www.linkedin.com/in/douglas-antonio-qa/)
 
-**Projeto de estudo em andamento.** Vou acrescentar cenários, automações e evidências conforme avançar no curso.
+**Douglas Antonio Miranda Dias · QA Engineer**
 
-## O que já validei
+Ao testar um pedido para levar, escolhi cartão de crédito. A confirmação estava certa, o total batia e o banco mostrava crédito. Mesmo assim, encontrei um problema. **Por alguns segundos, aquele pedido tinha sido registrado como Pix.**
 
-- **Ambiente próprio no Supabase.** Projeto vinculado pela CLI, com as duas migrations aplicadas e conferidas no histórico remoto.
-- **Integração com o banco.** URL base corrigida no ambiente local, acesso à tabela `orders` validado pelo cliente JavaScript do Supabase (`HTTP 200`) e conexão SQL direta ao PostgreSQL via Session Pooler usando **Kysely** e `pg`.
-- **Build da aplicação.** Compilação concluída com Vite. A base usa React, TypeScript e PostgreSQL via Supabase.
-- **Casos de teste manuais.** 42 casos funcionais por área e 2 casos de jornada completa, escritos com apoio de IA a partir de prompts que mantenho versionados no repositório.
-- **Execução manual via Playwright MCP.** As 2 jornadas completas (`CT001` e `CT002`) foram executadas passo a passo em navegador visível, com 49 screenshots de evidência, auditoria de `localStorage`, inspeção das requisições REST (`POST` e `PATCH`) e conferência direta dos pedidos gravados no Supabase.
-- **Automação E2E com Playwright e TypeScript (`CT001`).** Suíte estruturada em **Page Object Model** ([`playwright/pages`](playwright/pages) e [`playwright/fixtures`](playwright/fixtures)) em Chrome Headed ([`playwright.config.ts`](playwright.config.ts)), com melhorias semânticas de acessibilidade em [`QuantityControl.tsx`](src/components/QuantityControl.tsx) e [`CartItem.tsx`](src/components/CartItem.tsx), interceptação das requisições REST (`POST` e `PATCH`) do Supabase ([`supabase-api.ts`](playwright/support/supabase-api.ts)), consulta SQL direta ao PostgreSQL com Kysely e `pg` ([`database.ts`](playwright/support/database.ts)) e validação dos 22 passos da jornada "Para comer aqui" com Pix em [`jornada.spec.ts`](playwright/e2e/jornada.spec.ts), aprovada inclusive em execuções paralelas repetidas (`--repeat-each=3`).
+Descobri isso comparando a requisição de criação com a de pagamento. Se o cliente saísse naquela hora ou a conexão caísse, o pedido ficaria com um método que ele nunca escolheu. [Registrei o achado no CT002](docs/logs/relatorio-ct002.md), corrigi a criação do pedido e transformei a falha em um [teste de regressão](playwright/e2e/regressao.spec.ts). Hoje o teste interrompe a atualização de pagamento, consulta o PostgreSQL e verifica se o cliente consegue tentar de novo com o mesmo pedido.
 
-## Como vou conduzir os testes
+É o tipo de trabalho que gosto de fazer em QA. Entender onde uma decisão do cliente pode se perder e criar um teste que mostre exatamente em que ponto isso aconteceu.
 
-Meu foco é transformar regras de negócio em verificações que outra pessoa consiga reproduzir. Em uma jornada de compra, quero conseguir explicar qual risco cada teste cobre, qual resultado é esperado e o que uma falha revela sobre o fluxo.
+## O que eu testei
 
-| Prioridade de teste | O que quero verificar |
-| --- | --- |
-| Carrinho e total | Se alterar quantidades ou remover itens recalcula o total corretamente. |
-| Modalidade do pedido | Se a escolha entre consumir no local e levar acompanha o pedido até a confirmação. |
-| Pagamento | Se Pix, débito e crédito registram o método escolhido e o status esperado. |
-| Persistência | Se os itens, valores e status exibidos ao cliente correspondem ao pedido registrado. |
+Documentei [42 casos funcionais em 9 áreas](docs/testcases/casos-de-teste.md) e [duas jornadas completas](docs/testcases/casos-de-testes-jornada.md). Executei as jornadas manualmente com Playwright MCP e registrei **49 capturas de tela**. A suíte automatizada tem **10 testes**, distribuídos em três arquivos.
 
-Antes de escrever o código de automação, validei as jornadas manualmente com **Playwright MCP** para observar o comportamento real da interface, da rede e do banco. Na automação da jornada `CT001` em **Playwright e TypeScript**, adotei a separação estrita do **Page Object Model**: Page Objects puros apenas com locators acessíveis (`getByRole`, `getByLabel`) e ações de negócio, enquanto todas as asserções nativas com *auto-retry* e a validação direta de persistência via **Kysely** permanecem no `.spec.ts`. Os próximos passos são automatizar a jornada `CT002` e evoluir para os demais cenários funcionais e de borda com apoio de IA.
+| Suíte | Testes | O que verifico |
+| --- | ---: | --- |
+| [Jornadas de compra](playwright/e2e/jornada.spec.ts) | 2 | Pedido no local com Pix e para levar com crédito. Confiro quantidades, valores, instruções ao cliente, chamadas REST, dados no PostgreSQL e limpeza do navegador. |
+| [Regressões de interface](playwright/e2e/regressao.spec.ts) | 4 | Acesso à sacola, redirecionamento sem pedido e recuperação de falhas na criação do pedido e na escolha do pagamento. |
+| [API de pedidos](playwright/e2e/orders-api.spec.ts) | 4 | Criação, consulta, pagamento, conclusão, cancelamento, restrição de exclusão pública e rejeição de três campos inválidos. |
 
-## Documentação e suíte de testes
+### Duas jornadas que contam histórias diferentes
 
-Antes de automatizar, mapeei o comportamento esperado do totem em casos de teste manuais no modelo tradicional (objetivo, pré-condições, passos, resultados esperados e critérios de aceitação) e executei as duas jornadas principais com evidências passo a passo.
+| Jornada | O que merece atenção | Evidências da exploração |
+| --- | --- | --- |
+| **CT001 · Para comer aqui** | Dois Big Mock e uma Coca-Crash somam **R$ 85,70**. Escolher Pix no totem mantém o pedido pendente até o pagamento no balcão. | [Relatório](docs/logs/relatorio-ct001.md) · [22 capturas](docs/evidencias/ct001) |
+| **CT002 · Para levar** | Ao aumentar a porção de batatas de uma para duas, o total passa de **R$ 28,60 para R$ 39,50**. Confiro o crédito e a ausência da instrução exclusiva de consumo no local. | [Relatório](docs/logs/relatorio-ct002.md) · [27 capturas](docs/evidencias/ct002) |
 
-| Documento | Conteúdo |
-| --- | --- |
-| [Casos de teste funcionais](docs/testcases/casos-de-teste.md) | 42 casos em 9 áreas: navegação, menu, detalhes do produto, carrinho, finalização, pagamento, confirmação, persistência no `localStorage` e tratamento de erros. |
-| [Casos de teste de jornada](docs/testcases/casos-de-testes-jornada.md) | 2 jornadas de ponta a ponta: "Para comer aqui" com Pix (`CT001`) e "Para levar" com cartão de crédito (`CT002`), incluindo a conferência do pedido gravado no banco. |
-| [Prompt de geração v1](docs/promts/prompt-testcase-generator.md) | Prompt usado para levantar o mapeamento funcional completo. |
-| [Prompt de geração v2](docs/promts/prompt-testcase-generator-v2.md) | Versão focada nas duas jornadas completas. |
-| [Prompt de execução manual (Playwright MCP)](docs/testcases/qa-engineer.promt.md) | Instruções para executar cada passo manualmente em Chrome visível via Playwright MCP, validando estado e capturando screenshots sem gerar código de automação. |
-| [Prompt de automação SDET (Playwright + TS)](docs/promts/sdet-playwright-ts.promt.md) | Fluxo em duas fases (exploração manual via MCP seguida de implementação), hierarquia de localizadores acessíveis, asserções nativas com *auto-retry* e isolamento entre testes. |
-| [Prompt de refatoração POM (Playwright + TS)](docs/promts/playwright-pom.prompt.md) | Prompt reutilizável em 4 fases (análise do código, implementação POM, execução com repetição e autorrevisão) com Regra de Escape para testabilidade acessível. |
-| [Guia de referência — Page Object Model](docs/promts/playwright-pom.md) | Padrão canônico de Page Object puro (somente locators e ações), injeção tipada via fixtures, dados centralizados e seleção de itens repetidos por escopo. |
-| [Relatório E2E — CT001](docs/logs/relatorio-ct001.md) | Execução dos 22 passos da jornada "Para comer aqui" com Pix, auditoria de rede/`localStorage`, validação no Supabase e [22 screenshots de evidência](docs/evidencias/ct001). |
-| [Relatório E2E — CT002](docs/logs/relatorio-ct002.md) | Execução dos 27 passos da jornada "Para levar" com troca de categorias, ajuste de quantidade no carrinho, cartão de crédito e [27 screenshots de evidência](docs/evidencias/ct002). |
+Os relatórios preservam o comportamento observado antes das correções. Um exemplo é a sacola cortada na página de produto. Corrigi o posicionamento e descobri outra causa ao rodar o **CT013**. A página abria com a rolagem herdada do cardápio. Agora o teste verifica se a sacola está dentro da área visível **antes** de clicar. O próprio Playwright poderia rolar a página para alcançar o botão e esconder a falha.
 
-### Suíte automatizada (`playwright/`)
+## Como construí a automação
 
-| Arquivo | Conteúdo |
-| --- | --- |
-| [playwright.config.ts](playwright.config.ts) | Configuração do Playwright (`testDir: './playwright/e2e'`, `baseURL: 'http://localhost:3000'`, `webServer` com `yarn dev`, Chrome Headed, reporter HTML e carregamento automático do `.env.local`). |
-| [jornada.spec.ts](playwright/e2e/jornada.spec.ts) | Narrativa E2E dos 22 passos da jornada "Para comer aqui" com Pix, agrupada em `test.step()`, incluindo inspeção de `localStorage`, interceptação de `POST`/`PATCH` e consulta direta ao PostgreSQL via Kysely. Apenas asserções; ações via Page Objects. |
-| [pages/](playwright/pages) | Um Page Object por tela (`HomePage`, `MenuPage`, `ProductPage`, `CartPage`, `PaymentPage`, `PaymentConfirmPage`) e Component Objects compartilhados (`components/CheckoutDrawer`, `components/QuantityControl`). Somente locators e ações. |
-| [fixtures/](playwright/fixtures) | [`pages.fixture.ts`](playwright/fixtures/pages.fixture.ts) (injeção tipada dos Page Objects e da instância Kysely `db` via `test.extend`, com teardown automático `db.destroy()`) e [`test-data.ts`](playwright/fixtures/test-data.ts) (todos os dados do cenário, rotas, cópias de interface, chaves de storage e payloads esperados). |
-| [database.ts](playwright/support/database.ts) | Schema tipado de `public.orders` e cliente PostgreSQL com Kysely + `pg` (`createDb`, `findOrderById`), suporte a `DATABASE_URL` ou variáveis `DB_*`, SSL automático e normalização de `DECIMAL(10,2)`. |
-| [supabase-api.ts](playwright/support/supabase-api.ts) | Tipagens (`OrderRecord`, `OrderItemRecord`) e helpers (`isOrdersEndpoint`, `createdOrderId`) para interceptar as requisições REST (`POST`/`PATCH`) da tabela `orders` do Supabase. |
-| [app-storage.ts](playwright/support/app-storage.ts) | Helpers (`readOrderType`, `readCartItems`, `readCurrentOrder`) para leitura das chaves de estado do totem no `localStorage`. |
-| [regex.ts](playwright/support/regex.ts) | Utilitários (`escapeRegExp`, `looseText`) para montar expressões regulares seguras e tolerantes ao espaço não separável (`U+00A0`) gerado por `Intl.NumberFormat('pt-BR')`. |
+- **Interface e dados.** Separei as ações em [Page Objects](playwright/pages) e componentes reutilizáveis. As [fixtures](playwright/fixtures) entregam essas páginas aos testes. No carrinho, localizo cada item pelo nome acessível do produto. Assim, mudar a ordem das linhas não muda o alvo do clique.
+- **Rede e banco.** Capturo o ID devolvido pelo [POST](playwright/support/supabase-api.ts), confiro qual pedido o PATCH alterou e consulto a mesma linha com [Kysely e pg](playwright/support/database.ts). Para os dados inválidos, verifico o código do PostgreSQL e qual restrição rejeitou o valor.
+- **Isolamento.** Cada teste registra os pedidos que criou. A [rotina de limpeza](playwright/fixtures/orders.fixture.ts) usa o ID e o instante de criação, aguarda 15 segundos no fluxo normal e verifica a exclusão por SQL e pela API. Se o teste falhar antes dessa etapa, a fixture tenta limpar os registros pendentes.
+- **IA e revisão.** Usei IA para levantar cenários e revisar a automação. Mantive os [prompts de desenho e refatoração](docs/promts), o [roteiro de exploração com MCP](docs/testcases/qa-engineer.promt.md) e as evidências para que seja possível comparar a hipótese inicial com o comportamento da aplicação.
 
-As jornadas foram priorizadas na automação com Playwright porque passam pelas quatro prioridades da tabela acima em um único fluxo.
+## Integração contínua
 
-## Principais achados nas jornadas manuais
+O [GitHub Actions](.github/workflows/ci.yml) roda a cada push na `main`, nos pull requests destinados a ela e por acionamento manual. O job instala as versões do `yarn.lock`, verifica os tipos, executa o ESLint, inicia uma instância temporária do Supabase com as migrations do repositório, gera o build e executa a suíte no Chromium.
 
-Mesmo com os critérios funcionais principais atendidos nos cenários `CT001` e `CT002`, a inspeção combinada de interface, rede, `localStorage` e banco revelou pontos importantes para acompanhar na automação:
+O CI não depende de credenciais do meu Supabase pessoal. O [histórico de execuções](https://github.com/DouglasAntoni0/mcbug/actions/workflows/ci.yml) inclui o artefato **playwright-report** por 14 dias. Em caso de falha, o relatório inclui o trace e, para testes de interface, a captura de tela.
 
-- **Método de pagamento provisório no banco (`src/pages/Cart.tsx`).** Ao finalizar o carrinho, o pedido é criado em `public.orders` com `payment_method: "pix"` antes de o cliente escolher como vai pagar em `/payment` — embora o schema aceite `NULL`. Se o cliente abandonar a tela ou o `PATCH` falhar (risco evidente no `CT002`, pago com cartão de crédito), o pedido permanece registrado incorretamente como Pix.
-- **Atalho da sacola oculto na página de produto (`src/pages/ProductDetail.tsx`).** Quando há itens no carrinho, o botão superior da sacola combina as classes `absolute top-4 right-4 relative`. A classe `relative` sobrescreve `absolute` e desloca o botão para fora do container `overflow-hidden`, deixando o atalho invisível.
-- **Regravação residual no `localStorage` (`src/context/CartContext.tsx`).** Ao iniciar um novo pedido (`resetOrder`), `mcbugs-order-type` e `mcbugs-current-order` são removidos, mas o `useEffect` de persistência regrava `mcbugs-cart-items` como `"[]"` logo após o `removeItem`.
-- **Acessibilidade e fluidez de navegação.** Durante a refatoração para Page Object Model, duas melhorias pontuais foram aplicadas no produto: os botões `+`/`-` e o contador de quantidade em [`QuantityControl.tsx`](src/components/QuantityControl.tsx) ganharam `aria-label` e `role="status"`, e os itens do carrinho em [`CartItem.tsx`](src/components/CartItem.tsx) passaram a usar `<article aria-labelledby>` vinculado ao `<h3>` do produto, permitindo escopar cada linha de forma acessível sem índices de DOM nem `data-testid`. Os botões de ícone restantes (voltar e remover item), a duplicação de nome acessível nos cartões da tela inicial e o retorno de `/product/:id` sempre para a aba `Lanches` seguem pendentes.
+## Como reproduzir
 
-## Como executar o totem
-
-Use Node.js 22 ou superior, Yarn Classic e um projeto de testes no Supabase. A CLI do Supabase já faz parte das dependências de desenvolvimento.
+Uso **Node.js 24**, **Yarn Classic 1.22.22** e um banco exclusivo para testes. Para rodar o Supabase localmente, é preciso ter o Docker em execução.
 
 ```bash
 git clone https://github.com/DouglasAntoni0/mcbug.git
 cd mcbug
+corepack enable
 yarn install --frozen-lockfile
+yarn playwright install chromium
+yarn supabase start
+yarn supabase status -o env
 ```
 
-Crie um arquivo `.env.local` na raiz com a URL base, a chave publicável do seu projeto e as credenciais PostgreSQL do **Session Pooler (IPv4)** do Supabase (sem prefixo `VITE_`, para não expor a senha do banco no bundle do frontend). Substitua `seu-project-ref` e `sua-senha` pelos dados do seu projeto.
+Copie os valores de `API_URL`, `ANON_KEY` e `DB_URL` para um arquivo `.env.local` na raiz, seguindo o exemplo abaixo. A URL da API é a base do projeto, sem `/rest/v1`.
 
 ```dotenv
-VITE_SUPABASE_URL=https://seu-project-ref.supabase.co
-VITE_SUPABASE_PUBLISHABLE_DEFAULT_KEY=sua-chave-publicavel
-VITE_SUPABASE_PROJECT_ID=seu-project-ref
-
-DB_HOST=aws-2-us-east-1.pooler.supabase.com
-DB_PORT=5432
-DB_NAME=postgres
-DB_USER=postgres.seu-project-ref
-DB_PASSWORD='sua-senha'
+VITE_SUPABASE_URL=http://127.0.0.1:54321
+VITE_SUPABASE_PUBLISHABLE_DEFAULT_KEY=<ANON_KEY>
+DATABASE_URL=<DB_URL>
 ```
 
-Use aspas simples em `DB_PASSWORD` quando a senha contiver caracteres especiais como `#` ou `$` — assim o `process.loadEnvFile` do Node preserva a senha inteira sem precisar de URL-encoding. Como alternativa, também é possível informar uma única variável `DATABASE_URL`.
+Use apenas a chave pública no frontend. Mantenha a conexão PostgreSQL sem o prefixo `VITE_`. O arquivo `.env.local` fica fora do Git.
 
-Para preparar o banco, use o mesmo identificador no comando `link`. Confira as [migrations](supabase/migrations) previstas na simulação antes de confirmar o envio.
+```bash
+yarn typecheck
+yarn lint
+yarn build
+yarn test:e2e
+yarn playwright show-report
+```
+
+A suíte abre seu próprio servidor em `127.0.0.1:4173`. Para acompanhar uma jornada no navegador, use `yarn test:e2e jornada.spec.ts --headed`. Para explorar o totem manualmente, execute `yarn dev` e acesse [localhost:3000](http://localhost:3000).
+
+<details>
+<summary>Usar um projeto de testes hospedado no Supabase</summary>
+
+Aplique as [migrations](supabase/migrations) no seu ambiente de testes. Confira o projeto e o resultado da simulação antes do envio.
 
 ```bash
 yarn supabase login
@@ -103,27 +90,16 @@ yarn supabase db push
 yarn supabase migration list
 ```
 
-Inicie o totem com `yarn dev` e abra [localhost:3000](http://localhost:3000) ou a URL indicada pelo Vite. Para gerar o build, execute `yarn build`.
+No `.env.local`, use a URL e a chave publicável desse projeto. Para o PostgreSQL, use a conexão do Session Pooler em `DATABASE_URL` ou informe `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER` e `DB_PASSWORD`. Coloque a senha entre aspas simples se ela contiver caracteres especiais.
 
-## Como executar os testes automatizados
+Para validar o certificado do servidor, baixe a [CA do Supabase](https://supabase.com/docs/guides/platform/ssl-enforcement) nas configurações do banco e salve em `supabase/prod-ca-2021.crt`. O arquivo é local e está no `.gitignore`.
 
-Os testes carregam automaticamente o `.env.local` (variáveis `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_DEFAULT_KEY` e `DB_*` ou `DATABASE_URL`), rodam em Google Chrome visível (`headless: false`) e sobem o totem em `http://localhost:3000` via `webServer` (`yarn dev`); se ele já estiver aberto localmente, o servidor existente é reutilizado.
-
-```bash
-yarn playwright install
-yarn test:e2e playwright/e2e/jornada.spec.ts
-yarn test:e2e playwright/e2e/jornada.spec.ts --repeat-each=3
-yarn lint
-yarn playwright test --ui
-yarn playwright show-report
-```
+</details>
 
 ## Curso e créditos
 
-Este estudo acompanha o curso **Testando o Totem do Méqui com Playwright e IA**, ministrado por **Fernando Papito**, do **Projeto TestBeyond**. [Curso na Udemy](https://www.udemy.com/course/testando-o-totem-do-mequi-com-playwright-e-ia/)
+Desenvolvi este estudo a partir de [Testando o Totem do Méqui com Playwright e IA](https://www.udemy.com/course/testando-o-totem-do-mequi-com-playwright-e-ia/), de **Fernando Papito**, do **Projeto TestBeyond**. O curso aborda desenho de testes com IA, exploração com MCP, automação em TypeScript, Page Objects e validação no banco. Estendi o trabalho com testes diretos de API, simulação de falhas de rede e execução contínua no GitHub Actions.
 
-A aplicação-base McBugs é de **Fernando Papito e do Projeto TestBeyond**. Meu trabalho neste repositório é preparar o ambiente, definir a estratégia de testes e documentar a evolução da automação. [Repositório original](https://github.com/TBCodeBase/mcbugs) · [Termos de uso da aplicação-base](COPYRIGHT.md)
+A [aplicação-base McBugs](https://github.com/TBCodeBase/mcbugs) é de Fernando Papito e do Projeto TestBeyond. Consulte os [termos de uso](COPYRIGHT.md).
 
-**Douglas Antonio Miranda Dias · QA Engineer**
-
-[GitHub](https://github.com/DouglasAntoni0) · [LinkedIn](https://www.linkedin.com/in/douglas-antonio-qa/)
+[Douglas Antonio Miranda Dias no GitHub](https://github.com/DouglasAntoni0) · [LinkedIn](https://www.linkedin.com/in/douglas-antonio-qa/)

@@ -15,15 +15,9 @@ const Cart = () => {
   const total = getTotal();
 
   const handleCheckout = async (name: string) => {
-    try {
-      // Create order with temporary payment method, will be updated when user selects payment method
-      await createOrder(name, 'pix');
-      setIsCheckoutOpen(false);
-      navigate('/payment');
-    } catch (error) {
-      // Error toast is shown in CartContext
-      setIsCheckoutOpen(false);
-    }
+    await createOrder(name);
+    setIsCheckoutOpen(false);
+    navigate('/payment');
   };
 
   if (items.length === 0) {
@@ -33,6 +27,7 @@ const Cart = () => {
           <Button
             variant="icon"
             size="icon"
+            aria-label="Voltar ao cardápio"
             onClick={() => navigate('/menu')}
           >
             <ArrowLeft className="h-5 w-5" />
@@ -64,6 +59,7 @@ const Cart = () => {
           <Button
             variant="icon"
             size="icon"
+            aria-label="Voltar ao cardápio"
             onClick={() => navigate('/menu')}
           >
             <ArrowLeft className="h-5 w-5" />

@@ -14,7 +14,9 @@ export class QuantityControl {
     this.decreaseButton = scope.getByRole('button', { name: copy.decreaseQuantity, exact: true });
   }
 
-  async increase(): Promise<void> {
-    await this.increaseButton.click();
+  async increase(times = 1): Promise<void> {
+    for (let i = 0; i < times; i++) {
+      await this.increaseButton.click();
+    }
   }
 }

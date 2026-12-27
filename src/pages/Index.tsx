@@ -38,7 +38,7 @@ const Index = () => {
             <div className="w-64 h-64 mb-6 flex items-center justify-center">
               <img
                 src="/images/dine_in.svg"
-                alt="Para comer aqui"
+                alt=""
                 className="w-full h-full object-contain"
                 onError={(e) => {
                   e.currentTarget.src = '/placeholder.svg';
@@ -58,7 +58,7 @@ const Index = () => {
             <div className="w-64 h-64 mb-6 flex items-center justify-center">
               <img
                 src="/images/takeaway.svg"
-                alt="Para levar"
+                alt=""
                 className="w-full h-full object-contain"
                 onError={(e) => {
                   e.currentTarget.src = '/placeholder.svg';

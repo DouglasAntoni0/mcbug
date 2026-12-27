@@ -18,44 +18,46 @@ interface CheckoutDrawerProps {
 }
 
 export function CheckoutDrawer({ open, onOpenChange, onSubmit }: CheckoutDrawerProps) {
-  const [name, setName] = useState('Fernando');
+  const [name, setName] = useState('');
+  const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
 
   // Reset form when drawer closes
   useEffect(() => {
     if (!open) {
       setName('');
+      setError('');
       setIsLoading(false);
     }
   }, [open]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name.trim()) return;
+    if (!name.trim() || isLoading) return;
 
+    setError('');
     setIsLoading(true);
     try {
-      await onSubmit(name);
-      // Only reset form and close drawer after successful submission
+      await onSubmit(name.trim());
       setName('');
-    } catch (error) {
-      // If there's an error, keep the drawer open and show the form again
+    } catch {
+      setError('Não foi possível enviar o pedido. Tente novamente.');
       setIsLoading(false);
     }
   };
 
   if (isLoading) {
     return (
-      <Drawer open={open} onOpenChange={onOpenChange}>
+      <Drawer open={open} dismissible={false}>
         <DrawerContent className="px-6 pb-8">
           <div className="flex flex-col items-center justify-center py-16 gap-4">
             <Loader2 className="h-16 w-16 text-primary animate-spin" />
-            <h3 className="font-display font-bold text-2xl text-foreground">
-              enviando a cozinha....
-            </h3>
-            <p className="text-muted-foreground text-center">
+            <DrawerTitle className="font-display font-bold text-2xl text-foreground">
+              Enviando à cozinha...
+            </DrawerTitle>
+            <DrawerDescription className="text-muted-foreground text-center">
               Aguarde enquanto preparamos o seu pagamento.
-            </p>
+            </DrawerDescription>
           </div>
         </DrawerContent>
       </Drawer>
@@ -72,6 +74,7 @@ export function CheckoutDrawer({ open, onOpenChange, onSubmit }: CheckoutDrawerP
           </DrawerDescription>
         </DrawerHeader>
         <form onSubmit={handleSubmit} className="space-y-6 mt-4">
+          {error && <p role="alert" className="text-destructive">{error}</p>}
           <div className="space-y-2">
             <Label htmlFor="name" className="text-base font-semibold">
               Seu nome

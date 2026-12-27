@@ -23,12 +23,24 @@ export class CartPage {
     return this.item(productName).getByText(priceLabel, { exact: true });
   }
 
+  private quantityControl(productName: string): QuantityControl {
+    return new QuantityControl(this.item(productName));
+  }
+
   itemQuantity(productName: string): Locator {
-    return new QuantityControl(this.item(productName)).value;
+    return this.quantityControl(productName).value;
+  }
+
+  itemDecreaseButton(productName: string): Locator {
+    return this.quantityControl(productName).decreaseButton;
   }
 
   total(priceLabel: string): Locator {
     return this.page.getByText(priceLabel, { exact: true });
+  }
+
+  async increaseItemQuantity(productName: string, times = 1): Promise<void> {
+    await this.quantityControl(productName).increase(times);
   }
 
   async openCheckout(): Promise<void> {

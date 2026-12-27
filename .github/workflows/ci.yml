@@ -1,0 +1,73 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  qa:
+    name: TypeScript, ESLint, build e Playwright
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: yarn
+
+      - name: Instalar dependências do yarn.lock
+        run: yarn install --frozen-lockfile --non-interactive
+
+      - name: Verificar tipos da aplicação, configurações e testes
+        run: yarn typecheck
+
+      - name: Executar ESLint
+        run: yarn lint
+
+      - name: Iniciar Supabase local e aplicar as migrations
+        run: |
+          yarn --silent supabase start -x realtime,storage-api,imgproxy,mailpit,postgres-meta,studio,edge-runtime,logflare,vector,supavisor > /dev/null
+          status=$(yarn --silent supabase status -o json)
+          api_url=$(jq -er '.API_URL' <<< "$status")
+          anon_key=$(jq -er '.ANON_KEY' <<< "$status")
+          db_url=$(jq -er '.DB_URL' <<< "$status")
+          echo "::add-mask::$anon_key"
+          echo "::add-mask::$db_url"
+          {
+            echo "VITE_SUPABASE_URL=$api_url"
+            echo "VITE_SUPABASE_PUBLISHABLE_DEFAULT_KEY=$anon_key"
+            echo "DATABASE_URL=$db_url"
+          } >> "$GITHUB_ENV"
+
+      - name: Gerar build de produção
+        run: yarn build
+
+      - name: Instalar Chromium
+        run: yarn playwright install --with-deps chromium --only-shell
+
+      - name: Executar testes de interface e API
+        id: playwright
+        run: yarn test:e2e
+
+      - name: Publicar relatório do Playwright
+        if: ${{ !cancelled() && steps.playwright.outcome != 'skipped' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 14
+          if-no-files-found: error
