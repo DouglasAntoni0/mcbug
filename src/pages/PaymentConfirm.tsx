@@ -2,7 +2,7 @@ import { Navigate, useNavigate, useParams } from 'react-router-dom';
 import { QrCode, CreditCard, ArrowLeft, MapPin } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Logo } from '@/components/Logo';
-import { useCart } from '@/context/CartContext';
+import { useCart } from '@/context/useCart';
 import { formatPrice, formatDate } from '@/utils/format';
 import { PaymentMethod } from '@/types/menu';
 import { cn } from '@/lib/utils';

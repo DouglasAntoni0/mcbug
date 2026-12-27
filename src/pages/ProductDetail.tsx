@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Logo } from '@/components/Logo';
 import { QuantityControl } from '@/components/QuantityControl';
 import { products } from '@/data/products';
-import { useCart } from '@/context/CartContext';
+import { useCart } from '@/context/useCart';
 import { formatPrice } from '@/utils/format';
 
 const ProductDetail = () => {

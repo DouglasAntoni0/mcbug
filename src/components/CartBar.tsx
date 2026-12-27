@@ -1,7 +1,7 @@
 import { useNavigate } from 'react-router-dom';
 import { ShoppingBag } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { useCart } from '@/context/CartContext';
+import { useCart } from '@/context/useCart';
 import { formatPrice } from '@/utils/format';
 import { cn } from '@/lib/utils';
 

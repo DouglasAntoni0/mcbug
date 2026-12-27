@@ -1,7 +1,7 @@
 import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Logo } from '@/components/Logo';
-import { useCart } from '@/context/CartContext';
+import { useCart } from '@/context/useCart';
 
 const Index = () => {
   const navigate = useNavigate();

@@ -3,7 +3,7 @@ import { Navigate, useNavigate } from 'react-router-dom';
 import { QrCode, CreditCard, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Logo } from '@/components/Logo';
-import { useCart } from '@/context/CartContext';
+import { useCart } from '@/context/useCart';
 import { formatPrice } from '@/utils/format';
 import { PaymentMethod } from '@/types/menu';
 import { cn } from '@/lib/utils';

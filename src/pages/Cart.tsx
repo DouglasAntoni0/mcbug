@@ -4,7 +4,7 @@ import { ArrowLeft, Search } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { CartItemCard } from '@/components/CartItem';
 import { CheckoutDrawer } from '@/components/CheckoutDrawer';
-import { useCart } from '@/context/CartContext';
+import { useCart } from '@/context/useCart';
 import { formatPrice } from '@/utils/format';
 
 const Cart = () => {

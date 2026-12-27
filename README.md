@@ -98,7 +98,7 @@ Para validar o certificado do servidor, baixe a [CA do Supabase](https://supabas
 
 ## Curso e créditos
 
-Desenvolvi este estudo a partir de [Testando o Totem do Méqui com Playwright e IA](https://www.udemy.com/course/testando-o-totem-do-mequi-com-playwright-e-ia/), de **Fernando Papito**, do **Projeto TestBeyond**. O curso aborda desenho de testes com IA, exploração com MCP, automação em TypeScript, Page Objects e validação no banco. Estendi o trabalho com testes diretos de API, simulação de falhas de rede e execução contínua no GitHub Actions.
+Concluí as **14 aulas** de [Testando o Totem do Méqui com Playwright e IA](https://www.udemy.com/course/testando-o-totem-do-mequi-com-playwright-e-ia/), de **Fernando Papito**, do **Projeto TestBeyond**. A partir do que aprendi sobre desenho de testes, MCP, Page Objects e validação no banco, ampliei o projeto com testes diretos de API, simulação de falhas de rede e execução contínua no GitHub Actions.
 
 A [aplicação-base McBugs](https://github.com/TBCodeBase/mcbugs) é de Fernando Papito e do Projeto TestBeyond. Consulte os [termos de uso](COPYRIGHT.md).
 

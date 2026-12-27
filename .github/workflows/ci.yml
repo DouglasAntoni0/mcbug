@@ -39,6 +39,9 @@ jobs:
         run: yarn lint
 
       - name: Iniciar Supabase local e aplicar as migrations
+        env:
+          # Evita o limite de downloads anônimos do ECR nos runners compartilhados.
+          SUPABASE_INTERNAL_IMAGE_REGISTRY: ghcr.io
         run: |
           yarn --silent supabase start -x realtime,storage-api,imgproxy,mailpit,postgres-meta,studio,edge-runtime,logflare,vector,supavisor > /dev/null
           status=$(yarn --silent supabase status -o json)

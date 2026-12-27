@@ -1,31 +1,11 @@
-import React, { createContext, useContext, useState, useCallback, useEffect } from 'react';
+import React, { useState, useCallback, useEffect } from 'react';
 import { CartItem, Product, OrderType, PaymentMethod, Order } from '@/types/menu';
+import { CartContext } from './useCart';
 import { supabase } from '@/integrations/supabase/client';
 
 const CART_ITEMS_KEY = 'mcbugs-cart-items';
 const ORDER_TYPE_KEY = 'mcbugs-order-type';
 const CURRENT_ORDER_KEY = 'mcbugs-current-order';
-
-interface CartContextType {
-  items: CartItem[];
-  orderType: OrderType | null;
-  currentOrder: Order | null;
-  isLoading: boolean;
-  addItem: (product: Product, quantity?: number) => void;
-  removeItem: (productId: string) => void;
-  updateQuantity: (productId: string, quantity: number) => void;
-  clearCart: () => void;
-  setOrderType: (type: OrderType) => void;
-  getTotal: () => number;
-  getItemCount: () => number;
-  createOrder: (customerName: string) => Promise<Order>;
-  updatePaymentMethod: (paymentMethod: PaymentMethod) => Promise<void>;
-  completePayment: () => Promise<void>;
-  cancelOrder: () => Promise<void>;
-  resetOrder: () => void;
-}
-
-const CartContext = createContext<CartContextType | undefined>(undefined);
 
 export function CartProvider({ children }: { children: React.ReactNode }) {
   // Load initial state from localStorage
@@ -302,12 +282,4 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       {children}
     </CartContext.Provider>
   );
-}
-
-export function useCart() {
-  const context = useContext(CartContext);
-  if (context === undefined) {
-    throw new Error('useCart must be used within a CartProvider');
-  }
-  return context;
 }
